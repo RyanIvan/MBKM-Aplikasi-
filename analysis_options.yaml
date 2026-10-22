@@ -10,6 +10,10 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  errors:
+    # Flutter 3.50 menandai package:flutter/material.dart sebagai usang (pindah ke material_ui).
+    # Proyek ini tetap pakai material bawaan Flutter dulu.
+    deprecated_member_use: ignore
   exclude:
     - build/**
     - android/**
