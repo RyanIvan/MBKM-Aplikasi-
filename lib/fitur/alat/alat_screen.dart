@@ -4,6 +4,7 @@ import '../../core/rute.dart';
 import '../../core/tema.dart';
 import '../../core/ui.dart';
 import '../../screens/subnet_calculator_screen.dart';
+import 'konversi_ip/konversi_ip_screen.dart';
 
 class _Item {
   final IconData ikon;
@@ -24,6 +25,8 @@ final _panduan = <_Item>[
 final _alat = <_Item>[
   _Item(Icons.calculate_rounded, 'Kalkulator Subnet', 'Semua modul', 'Network, broadcast, jumlah host, bagi subnet',
       () => const _SubnetBungkus(), kunci: 'subnetting prefix'),
+  _Item(Icons.swap_horiz_rounded, 'Konversi IP', 'Modul 1', 'Desimal ↔ biner, kelas & jenis IP',
+      () => const KonversiIpScreen(), kunci: 'biner kelas privat publik'),
 ];
 
 // Kalkulator Ryan tidak punya AppBar, jadi dibungkus biar ada tombol kembali.
