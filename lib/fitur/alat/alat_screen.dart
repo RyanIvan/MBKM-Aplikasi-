@@ -4,6 +4,7 @@ import '../../core/rute.dart';
 import '../../core/tema.dart';
 import '../../core/ui.dart';
 import '../../screens/subnet_calculator_screen.dart';
+import 'cisco_vlan/cisco_vlan_screen.dart';
 import 'konversi_ip/konversi_ip_screen.dart';
 
 class _Item {
@@ -27,6 +28,8 @@ final _alat = <_Item>[
       () => const _SubnetBungkus(), kunci: 'subnetting prefix'),
   _Item(Icons.swap_horiz_rounded, 'Konversi IP', 'Modul 1', 'Desimal ↔ biner, kelas & jenis IP',
       () => const KonversiIpScreen(), kunci: 'biner kelas privat publik'),
+  _Item(Icons.lan_rounded, 'VLAN Cisco', 'Modul 2', 'Generator perintah VLAN, trunk, DHCP pool',
+      () => const CiscoVlanScreen(), kunci: 'switch router ios dhcp'),
 ];
 
 // Kalkulator Ryan tidak punya AppBar, jadi dibungkus biar ada tombol kembali.
