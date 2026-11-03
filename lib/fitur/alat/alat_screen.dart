@@ -7,6 +7,7 @@ import '../../screens/subnet_calculator_screen.dart';
 import 'cek_jaringan/cek_jaringan_screen.dart';
 import 'cisco_vlan/cisco_vlan_screen.dart';
 import 'konversi_ip/konversi_ip_screen.dart';
+import 'titik_fokus/titik_fokus_screen.dart';
 
 class _Item {
   final IconData ikon;
@@ -33,6 +34,8 @@ final _alat = <_Item>[
       () => const CiscoVlanScreen(), kunci: 'switch router ios dhcp'),
   _Item(Icons.fact_check_rounded, 'Cek Satu Jaringan', 'Modul 3', 'Bisa ping atau tidak? Cek IP, prefix, gateway',
       () => const CekJaringanScreen(), kunci: 'ping gateway bentrok'),
+  _Item(Icons.wifi_tethering_rounded, 'Titik Fokus & Sinyal', 'Modul 4', 'Fokus wajan, FSPL, perkiraan sinyal',
+      () => const TitikFokusScreen(), kunci: 'antena wajan fspl dbm'),
 ];
 
 // Kalkulator Ryan tidak punya AppBar, jadi dibungkus biar ada tombol kembali.
