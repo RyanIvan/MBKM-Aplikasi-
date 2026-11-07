@@ -4,6 +4,7 @@ import '../../core/rute.dart';
 import '../../core/tema.dart';
 import '../../core/ui.dart';
 import '../../screens/subnet_calculator_screen.dart';
+import 'bandwidth/bandwidth_screen.dart';
 import 'cek_jaringan/cek_jaringan_screen.dart';
 import 'cisco_vlan/cisco_vlan_screen.dart';
 import 'konversi_ip/konversi_ip_screen.dart';
@@ -39,6 +40,8 @@ final _alat = <_Item>[
       () => const TitikFokusScreen(), kunci: 'antena wajan fspl dbm'),
   _Item(Icons.account_tree_rounded, 'VLAN MikroTik', 'Modul 5', 'Skrip bridge VLAN RouterOS v7',
       () => const VlanMikrotikScreen(), kunci: 'routeros bridge dhcp'),
+  _Item(Icons.speed_rounded, 'Bandwidth', 'Modul 6', 'Konversi Mbps, bagi PCQ, waktu unduh',
+      () => const BandwidthScreen(), kunci: 'pcq queue manajemen'),
 ];
 
 // Kalkulator Ryan tidak punya AppBar, jadi dibungkus biar ada tombol kembali.
