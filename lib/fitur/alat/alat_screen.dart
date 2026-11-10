@@ -8,6 +8,7 @@ import 'bandwidth/bandwidth_screen.dart';
 import 'cek_jaringan/cek_jaringan_screen.dart';
 import 'cisco_vlan/cisco_vlan_screen.dart';
 import 'konversi_ip/konversi_ip_screen.dart';
+import 'tabel_routing/tabel_routing_screen.dart';
 import 'titik_fokus/titik_fokus_screen.dart';
 import 'vlan_mikrotik/vlan_mikrotik_screen.dart';
 
@@ -42,6 +43,8 @@ final _alat = <_Item>[
       () => const VlanMikrotikScreen(), kunci: 'routeros bridge dhcp'),
   _Item(Icons.speed_rounded, 'Bandwidth', 'Modul 6', 'Konversi Mbps, bagi PCQ, waktu unduh',
       () => const BandwidthScreen(), kunci: 'pcq queue manajemen'),
+  _Item(Icons.alt_route_rounded, 'Tabel Routing', 'Modul 7', 'Simulasi longest prefix match',
+      () => const TabelRoutingScreen(), kunci: 'static route gateway distance'),
 ];
 
 // Kalkulator Ryan tidak punya AppBar, jadi dibungkus biar ada tombol kembali.
