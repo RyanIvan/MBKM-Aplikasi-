@@ -12,6 +12,7 @@ import 'nat_mikrotik/nat_mikrotik_screen.dart';
 import 'tabel_routing/tabel_routing_screen.dart';
 import 'titik_fokus/titik_fokus_screen.dart';
 import 'vlan_mikrotik/vlan_mikrotik_screen.dart';
+import 'vlsm/vlsm_screen.dart';
 
 class _Item {
   final IconData ikon;
@@ -48,6 +49,8 @@ final _alat = <_Item>[
       () => const TabelRoutingScreen(), kunci: 'static route gateway distance'),
   _Item(Icons.public_rounded, 'NAT MikroTik', 'Modul 8', 'Masquerade, src-nat, port forwarding',
       () => const NatMikrotikScreen(), kunci: 'firewall dst-nat'),
+  _Item(Icons.grid_view_rounded, 'Kalkulator VLSM', 'Modul 9', 'Bagi network sesuai kebutuhan host',
+      () => const VlsmScreen(), kunci: 'subnet variabel'),
 ];
 
 // Kalkulator Ryan tidak punya AppBar, jadi dibungkus biar ada tombol kembali.
