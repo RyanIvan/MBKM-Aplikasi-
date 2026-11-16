@@ -4,6 +4,7 @@ import '../../core/rute.dart';
 import '../../core/tema.dart';
 import '../../core/ui.dart';
 import '../../screens/subnet_calculator_screen.dart';
+import 'audit_ip/audit_ip_screen.dart';
 import 'bandwidth/bandwidth_screen.dart';
 import 'cek_jaringan/cek_jaringan_screen.dart';
 import 'cisco_vlan/cisco_vlan_screen.dart';
@@ -51,6 +52,8 @@ final _alat = <_Item>[
       () => const NatMikrotikScreen(), kunci: 'firewall dst-nat'),
   _Item(Icons.grid_view_rounded, 'Kalkulator VLSM', 'Modul 9', 'Bagi network sesuai kebutuhan host',
       () => const VlsmScreen(), kunci: 'subnet variabel'),
+  _Item(Icons.rule_rounded, 'Audit Tabel IP', 'Modul 10', 'Cek IP dobel, tumpang tindih, salah format',
+      () => const AuditIpScreen(), kunci: 'pengalamatan duplikat'),
 ];
 
 // Kalkulator Ryan tidak punya AppBar, jadi dibungkus biar ada tombol kembali.
