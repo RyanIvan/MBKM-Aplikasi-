@@ -67,6 +67,7 @@ flutter:
   assets:
     - assets/logo.png
     - assets/konten/
+    - assets/konten/antena/
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 
