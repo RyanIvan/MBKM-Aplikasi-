@@ -4,6 +4,7 @@ import '../../core/rute.dart';
 import '../../core/tema.dart';
 import '../../core/ui.dart';
 import '../../screens/subnet_calculator_screen.dart';
+import '../antena/antena_screen.dart';
 import '../cheatsheet/cheatsheet_screen.dart';
 import 'audit_ip/audit_ip_screen.dart';
 import 'bandwidth/bandwidth_screen.dart';
@@ -32,6 +33,8 @@ class _Item {
 final _panduan = <_Item>[
   _Item(Icons.menu_book_rounded, 'Cheat-sheet perintah', 'Semua modul', 'Perintah Cisco & MikroTik siap salin',
       () => const CheatSheetScreen(), kunci: 'contekan command cisco mikrotik'),
+  _Item(Icons.satellite_alt_rounded, 'Panduan antena wajan', 'Modul 4', 'Langkah merakit antena wajanbolic',
+      () => const AntenaScreen(), kunci: 'wajanbolic wifi'),
 ];
 
 final _alat = <_Item>[
