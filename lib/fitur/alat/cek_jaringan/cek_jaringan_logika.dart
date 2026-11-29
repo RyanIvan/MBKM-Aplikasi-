@@ -46,13 +46,7 @@ int _prefixPc(String teks, String nama) {
   return p;
 }
 
-HasilCek cekJaringan({
-  required String ipA,
-  required String prefixA,
-  required String ipB,
-  required String prefixB,
-  String gateway = '',
-}) {
+HasilCek cekJaringan({required String ipA, required String prefixA, required String ipB, required String prefixB, String gateway = ''}) {
   // --- baca input ---
   final a = wajibIp(ipA, 'IP PC A');
   final pa = _prefixPc(prefixA, 'Prefix PC A');
@@ -119,11 +113,5 @@ HasilCek cekJaringan({
     if (!berisi(netA, pa, gw)) saran.add('Ubah gateway ke IP router di jaringan PC A, misal ${keString(netA + 1)}.');
   }
 
-  return HasilCek(
-    satuJaringan: satu,
-    netA: '${keString(netA)}/$pa',
-    netB: '${keString(netB)}/$pb',
-    poin: poin,
-    saran: saran,
-  );
+  return HasilCek(satuJaringan: satu, netA: '${keString(netA)}/$pa', netB: '${keString(netB)}/$pb', poin: poin, saran: saran);
 }

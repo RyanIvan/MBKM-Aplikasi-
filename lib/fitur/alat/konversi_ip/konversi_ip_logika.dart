@@ -40,14 +40,13 @@ String jenisIp(int ip) {
 // rangkum semua info
 HasilKonversi analisis(int ip) {
   final kelas = kelasIp(ip);
-  final prefix = switch (kelas) { 'A' => 8, 'B' => 16, 'C' => 24, _ => null };
-  return HasilKonversi(
-    ip: ip,
-    kelas: kelas,
-    jenis: jenisIp(ip),
-    prefixDefault: prefix,
-    maskDefault: prefix == null ? null : keString(maskDariPrefix(prefix)),
-  );
+  final prefix = switch (kelas) {
+    'A' => 8,
+    'B' => 16,
+    'C' => 24,
+    _ => null,
+  };
+  return HasilKonversi(ip: ip, kelas: kelas, jenis: jenisIp(ip), prefixDefault: prefix, maskDefault: prefix == null ? null : keString(maskDariPrefix(prefix)));
 }
 
 // desimal -> biner
