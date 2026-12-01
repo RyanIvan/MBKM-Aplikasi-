@@ -22,15 +22,15 @@ class KartuCheat {
   });
 
   factory KartuCheat.dariJson(Map<String, dynamic> j) => KartuCheat(
-        kunci: j['kunci'] as String,
-        modul: (j['modul'] as num).toInt(),
-        topik: (j['topik'] ?? '') as String,
-        tahap: (j['tahap'] ?? '') as String,
-        judul: (j['judul'] ?? '') as String,
-        label: (j['label'] ?? '') as String,
-        kode: (j['kode'] ?? '') as String,
-        ket: (j['ket'] ?? '') as String,
-      );
+    kunci: j['kunci'] as String,
+    modul: (j['modul'] as num).toInt(),
+    topik: (j['topik'] ?? '') as String,
+    tahap: (j['tahap'] ?? '') as String,
+    judul: (j['judul'] ?? '') as String,
+    label: (j['label'] ?? '') as String,
+    kode: (j['kode'] ?? '') as String,
+    ket: (j['ket'] ?? '') as String,
+  );
 }
 
 /// isi berkas cheatsheet.json -> daftar kartu
