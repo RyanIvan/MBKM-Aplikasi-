@@ -71,9 +71,11 @@ class TabelRouting {
       final netTujuan = keString(network(ip, r.dst.prefix));
       if (r.dst.berisiIp(ip)) {
         cocok.add(r);
-        langkah.add(r.dst.prefix == 0
-            ? '✔ ${r.teksDst} cocok: default route menampung semua tujuan.'
-            : '✔ ${r.teksDst} cocok: ${keString(ip)} di-AND mask /${r.dst.prefix} = $netTujuan.');
+        langkah.add(
+          r.dst.prefix == 0
+              ? '✔ ${r.teksDst} cocok: default route menampung semua tujuan.'
+              : '✔ ${r.teksDst} cocok: ${keString(ip)} di-AND mask /${r.dst.prefix} = $netTujuan.',
+        );
       } else {
         langkah.add('✘ ${r.teksDst} tidak cocok: ${keString(ip)} di-AND mask /${r.dst.prefix} = $netTujuan, bukan ${keString(r.dst.net)}.');
       }

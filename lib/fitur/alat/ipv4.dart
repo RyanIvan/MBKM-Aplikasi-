@@ -22,8 +22,7 @@ int? parseIp(String teks) {
 String keString(int ip) => '${(ip >> 24) & 255}.${(ip >> 16) & 255}.${(ip >> 8) & 255}.${ip & 255}';
 
 /// Biner per oktet: 11000000.10101000.00000001.00000001
-String keBiner(int ip) =>
-    [24, 16, 8, 0].map((g) => ((ip >> g) & 255).toRadixString(2).padLeft(8, '0')).join('.');
+String keBiner(int ip) => [24, 16, 8, 0].map((g) => ((ip >> g) & 255).toRadixString(2).padLeft(8, '0')).join('.');
 
 int maskDariPrefix(int prefix) => prefix <= 0 ? 0 : (_penuh << (32 - prefix)) & _penuh;
 
@@ -60,12 +59,10 @@ int jumlahAlamat(int prefix) => 1 << (32 - prefix);
 int jumlahHost(int prefix) => prefix >= 31 ? 0 : jumlahAlamat(prefix) - 2;
 
 /// IP sama dengan alamat network / broadcast (cuma berlaku untuk prefix <= 30).
-bool alamatKhusus(int ip, int prefix) =>
-    prefix <= 30 && (ip == network(ip, prefix) || ip == broadcast(ip, prefix));
+bool alamatKhusus(int ip, int prefix) => prefix <= 30 && (ip == network(ip, prefix) || ip == broadcast(ip, prefix));
 
 /// RFC 1918.
-bool ipPrivat(int ip) =>
-    berisi(0x0A000000, 8, ip) || berisi(0xAC100000, 12, ip) || berisi(0xC0A80000, 16, ip);
+bool ipPrivat(int ip) => berisi(0x0A000000, 8, ip) || berisi(0xAC100000, 12, ip) || berisi(0xC0A80000, 16, ip);
 
 class Cidr {
   final int ip;

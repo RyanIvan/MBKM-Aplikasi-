@@ -88,10 +88,7 @@ HasilAudit auditIp(String teks) {
     perIp.putIfAbsent(e.alamat.ip, () => []).add(e);
   }
   for (final daftar in perIp.values.where((d) => d.length > 1)) {
-    temuan.add(Temuan(
-      Tingkat.galat,
-      'IP ${keString(daftar.first.alamat.ip)} dipakai dobel: ${daftar.map((e) => e.label).join(', ')}.',
-    ));
+    temuan.add(Temuan(Tingkat.galat, 'IP ${keString(daftar.first.alamat.ip)} dipakai dobel: ${daftar.map((e) => e.label).join(', ')}.'));
   }
 
   // subnet yang tumpang tindih tapi prefixnya beda
@@ -105,11 +102,13 @@ HasilAudit auditIp(String teks) {
       final x = unik[a].alamat;
       final y = unik[b].alamat;
       if (x.prefix != y.prefix && x.tumpang(y)) {
-        temuan.add(Temuan(
-          Tingkat.peringatan,
-          'Subnet ${x.teksNetwork} (${unik[a].label}) tumpang tindih dengan ${y.teksNetwork} (${unik[b].label}). '
-          'Cek lagi prefixnya, satu segmen harus pakai prefix yang sama.',
-        ));
+        temuan.add(
+          Temuan(
+            Tingkat.peringatan,
+            'Subnet ${x.teksNetwork} (${unik[a].label}) tumpang tindih dengan ${y.teksNetwork} (${unik[b].label}). '
+            'Cek lagi prefixnya, satu segmen harus pakai prefix yang sama.',
+          ),
+        );
       }
     }
   }

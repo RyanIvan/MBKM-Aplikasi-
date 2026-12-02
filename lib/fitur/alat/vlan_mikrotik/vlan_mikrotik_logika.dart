@@ -26,22 +26,13 @@ String rentangPool(int gw, int prefix) {
   final awal = network(gw, prefix) + 1;
   final akhir = broadcast(gw, prefix) - 1;
   String r(int a, int b) => a == b ? keString(a) : '${keString(a)}-${keString(b)}';
-  final bagian = <String>[
-    if (gw > awal) r(awal, gw - 1),
-    if (gw < akhir) r(gw + 1, akhir),
-  ];
+  final bagian = <String>[if (gw > awal) r(awal, gw - 1), if (gw < akhir) r(gw + 1, akhir)];
   return bagian.join(',');
 }
 
 String _kutip(String s) => s.contains(' ') ? '"$s"' : s;
 
-String buatSkripVlan({
-  required String bridge,
-  required String portTrunk,
-  required List<VlanMikrotik> vlan,
-  bool dhcp = false,
-  String dns = '8.8.8.8',
-}) {
+String buatSkripVlan({required String bridge, required String portTrunk, required List<VlanMikrotik> vlan, bool dhcp = false, String dns = '8.8.8.8'}) {
   final br = bridge.trim();
   if (br.isEmpty) throw const GalatInput('Nama bridge belum diisi, contoh br1.');
   if (!_polaNama.hasMatch(br)) throw const GalatInput('Nama bridge cuma boleh huruf, angka, - dan _, contoh br1.');
@@ -88,8 +79,10 @@ String buatSkripVlan({
     final nama = v.nama.trim();
     final komentar = nama.isEmpty ? '' : ' comment=${_kutip(nama)}';
     final iface = 'vlan$id';
-    bvlan.add('/interface bridge vlan add bridge=$br tagged=${[br, ...trunk].join(',')}'
-        '${akses.isEmpty ? '' : ' untagged=${akses.join(',')}'} vlan-ids=$id');
+    bvlan.add(
+      '/interface bridge vlan add bridge=$br tagged=${[br, ...trunk].join(',')}'
+      '${akses.isEmpty ? '' : ' untagged=${akses.join(',')}'} vlan-ids=$id',
+    );
     ifvlan.add('/interface vlan add interface=$br name=$iface vlan-id=$id$komentar');
     alamat.add('/ip address add address=$gw interface=$iface');
 

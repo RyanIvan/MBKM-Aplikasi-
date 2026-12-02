@@ -71,8 +71,10 @@ HasilVlsm hitungVlsm(String induk, List<Kebutuhan> daftar) {
     final ukuran = jumlahAlamat(p);
     if (p < c.prefix || awal + ukuran - 1 > ujung) {
       final sisa = ujung - awal + 1;
-      throw GalatInput('Tidak muat: $n butuh /$p ($ukuran alamat), sisa alamat di ${c.teksNetwork} tinggal $sisa. '
-          'Pakai network induk yang lebih besar.');
+      throw GalatInput(
+        'Tidak muat: $n butuh /$p ($ukuran alamat), sisa alamat di ${c.teksNetwork} tinggal $sisa. '
+        'Pakai network induk yang lebih besar.',
+      );
     }
     hasil.add(BarisVlsm(n, h, p, awal));
     awal += ukuran;

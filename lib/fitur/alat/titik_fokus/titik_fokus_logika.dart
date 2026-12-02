@@ -61,13 +61,7 @@ class HasilLink {
   const HasilLink(this.frekuensi, this.fspl, this.sinyal);
 }
 
-HasilLink hitungLink({
-  required String jarakKm,
-  required int channel,
-  required String dayaDbm,
-  required String gainTx,
-  required String gainRx,
-}) {
+HasilLink hitungLink({required String jarakKm, required int channel, required String dayaDbm, required String gainTx, required String gainRx}) {
   final jarak = bacaAngka(jarakKm, 'Jarak');
   if (jarak <= 0) throw const GalatInput('Jarak harus lebih dari 0 km. 100 meter = 0.1 km.');
   if (jarak > 100) throw const GalatInput('Jarak lebih dari 100 km tidak masuk akal buat antena wajan.');

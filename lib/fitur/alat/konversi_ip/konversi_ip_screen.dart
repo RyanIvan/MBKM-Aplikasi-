@@ -47,38 +47,47 @@ class _KonversiIpScreenState extends State<KonversiIpScreen> {
   @override
   Widget build(BuildContext context) {
     final h = _hasil;
-    return HalamanAlat(judul: 'Konversi IP', modul: 'Modul 1', children: [
-      SegmentedButton<bool>(
-        segments: const [
-          ButtonSegment(value: true, label: Text('Desimal → Biner')),
-          ButtonSegment(value: false, label: Text('Biner → Desimal')),
-        ],
-        selected: {_keBiner},
-        onSelectionChanged: (s) => _gantiArah(s.first),
-      ),
-      jarak,
-      Medan(
-        _input,
-        _keBiner ? 'Alamat IP (desimal)' : 'Alamat IP (biner)',
-        petunjuk: _keBiner ? '192.168.1.10' : '11000000.10101000.00000001.00001010',
-        keyboard: const TextInputType.numberWithOptions(decimal: true),
-      ),
-      jarak,
-      TombolProses('Konversi', ikon: Icons.swap_horiz_rounded, onTekan: _proses),
-      jarak,
-      if (_galat != null) KotakGalat(_galat!),
-      if (h != null) ...[
-        Bagian(judul: 'Hasil', children: [
-          BarisNilai('Desimal', h.desimal, mono: true),
-          BarisNilai('Biner', h.biner, mono: true),
-          BarisNilai('Kelas', h.kelas),
-          BarisNilai('Jenis', h.jenis),
-          BarisNilai('Mask default', h.maskDefault == null ? 'Tidak ada (kelas ${h.kelas})' : '${h.maskDefault} (/${h.prefixDefault})'),
-        ]),
+    return HalamanAlat(
+      judul: 'Konversi IP',
+      modul: 'Modul 1',
+      children: [
+        SegmentedButton<bool>(
+          segments: const [
+            ButtonSegment(value: true, label: Text('Desimal → Biner')),
+            ButtonSegment(value: false, label: Text('Biner → Desimal')),
+          ],
+          selected: {_keBiner},
+          onSelectionChanged: (s) => _gantiArah(s.first),
+        ),
         jarak,
-        const KotakInfo('Tiap oktet = 8 bit. Bobot bit dari kiri: 128 64 32 16 8 4 2 1. '
-            'Jumlahkan bobot yang bitnya 1, itu nilai desimalnya.'),
+        Medan(
+          _input,
+          _keBiner ? 'Alamat IP (desimal)' : 'Alamat IP (biner)',
+          petunjuk: _keBiner ? '192.168.1.10' : '11000000.10101000.00000001.00001010',
+          keyboard: const TextInputType.numberWithOptions(decimal: true),
+        ),
+        jarak,
+        TombolProses('Konversi', ikon: Icons.swap_horiz_rounded, onTekan: _proses),
+        jarak,
+        if (_galat != null) KotakGalat(_galat!),
+        if (h != null) ...[
+          Bagian(
+            judul: 'Hasil',
+            children: [
+              BarisNilai('Desimal', h.desimal, mono: true),
+              BarisNilai('Biner', h.biner, mono: true),
+              BarisNilai('Kelas', h.kelas),
+              BarisNilai('Jenis', h.jenis),
+              BarisNilai('Mask default', h.maskDefault == null ? 'Tidak ada (kelas ${h.kelas})' : '${h.maskDefault} (/${h.prefixDefault})'),
+            ],
+          ),
+          jarak,
+          const KotakInfo(
+            'Tiap oktet = 8 bit. Bobot bit dari kiri: 128 64 32 16 8 4 2 1. '
+            'Jumlahkan bobot yang bitnya 1, itu nilai desimalnya.',
+          ),
+        ],
       ],
-    ]);
+    );
   }
 }

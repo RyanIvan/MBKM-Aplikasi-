@@ -29,11 +29,11 @@ class _BarisVlan {
   List<TextEditingController> get semua => [id, nama, port, net, mask, gw, dns];
 
   VlanCisco keData() => VlanCisco(
-        id: id.text,
-        nama: nama.text,
-        portAccess: port.text,
-        dhcp: pakaiDhcp ? DhcpCisco(network: net.text, mask: mask.text, gateway: gw.text, dns: dns.text) : null,
-      );
+    id: id.text,
+    nama: nama.text,
+    portAccess: port.text,
+    dhcp: pakaiDhcp ? DhcpCisco(network: net.text, mask: mask.text, gateway: gw.text, dns: dns.text) : null,
+  );
 }
 
 class CiscoVlanScreen extends StatefulWidget {
@@ -44,10 +44,7 @@ class CiscoVlanScreen extends StatefulWidget {
 }
 
 class _CiscoVlanScreenState extends State<CiscoVlanScreen> {
-  final _baris = [
-    _BarisVlan('10', 'GURU', 'fa0/1-5', '192.168.10'),
-    _BarisVlan('20', 'SISWA', 'fa0/6-10', '192.168.20'),
-  ];
+  final _baris = [_BarisVlan('10', 'GURU', 'fa0/1-5', '192.168.10'), _BarisVlan('20', 'SISWA', 'fa0/6-10', '192.168.20')];
   final _trunk = TextEditingController(text: 'g0/1');
   final _ifRouter = TextEditingController(text: 'g0/0');
   HasilCisco? _hasil;
@@ -68,11 +65,7 @@ class _CiscoVlanScreenState extends State<CiscoVlanScreen> {
   void _buat() {
     setState(() {
       try {
-        _hasil = buatKonfigCisco(
-          vlan: [for (final b in _baris) b.keData()],
-          portTrunk: _trunk.text,
-          interfaceRouter: _ifRouter.text,
-        );
+        _hasil = buatKonfigCisco(vlan: [for (final b in _baris) b.keData()], portTrunk: _trunk.text, interfaceRouter: _ifRouter.text);
         _galat = null;
       } on GalatInput catch (e) {
         _hasil = null;
@@ -97,11 +90,16 @@ class _CiscoVlanScreenState extends State<CiscoVlanScreen> {
           }),
         ),
         children: [
-          Row(children: [
-            SizedBox(width: 90, child: Medan(b.id, 'ID', petunjuk: '10', keyboard: TextInputType.number)),
-            const SizedBox(width: 8),
-            Expanded(child: Medan(b.nama, 'Nama', petunjuk: 'GURU')),
-          ]),
+          Row(
+            children: [
+              SizedBox(
+                width: 90,
+                child: Medan(b.id, 'ID', petunjuk: '10', keyboard: TextInputType.number),
+              ),
+              const SizedBox(width: 8),
+              Expanded(child: Medan(b.nama, 'Nama', petunjuk: 'GURU')),
+            ],
+          ),
           jarak,
           Medan(b.port, 'Port access', petunjuk: 'fa0/1-5, fa0/10'),
           SwitchListTile(
@@ -111,17 +109,21 @@ class _CiscoVlanScreenState extends State<CiscoVlanScreen> {
             onChanged: (v) => setState(() => b.pakaiDhcp = v),
           ),
           if (b.pakaiDhcp) ...[
-            Row(children: [
-              Expanded(child: Medan(b.net, 'Network', petunjuk: '192.168.10.0')),
-              const SizedBox(width: 8),
-              Expanded(child: Medan(b.mask, 'Mask', petunjuk: '255.255.255.0')),
-            ]),
+            Row(
+              children: [
+                Expanded(child: Medan(b.net, 'Network', petunjuk: '192.168.10.0')),
+                const SizedBox(width: 8),
+                Expanded(child: Medan(b.mask, 'Mask', petunjuk: '255.255.255.0')),
+              ],
+            ),
             jarak,
-            Row(children: [
-              Expanded(child: Medan(b.gw, 'Gateway', petunjuk: '192.168.10.1')),
-              const SizedBox(width: 8),
-              Expanded(child: Medan(b.dns, 'DNS (opsional)', petunjuk: '8.8.8.8')),
-            ]),
+            Row(
+              children: [
+                Expanded(child: Medan(b.gw, 'Gateway', petunjuk: '192.168.10.1')),
+                const SizedBox(width: 8),
+                Expanded(child: Medan(b.dns, 'DNS (opsional)', petunjuk: '8.8.8.8')),
+              ],
+            ),
           ],
         ],
       ),
@@ -131,30 +133,35 @@ class _CiscoVlanScreenState extends State<CiscoVlanScreen> {
   @override
   Widget build(BuildContext context) {
     final h = _hasil;
-    return HalamanAlat(judul: 'Generator VLAN Cisco', modul: 'Modul 2', children: [
-      for (var i = 0; i < _baris.length; i++) _kartuVlan(i),
-      OutlinedButton.icon(
-        onPressed: () => setState(() => _baris.add(_BarisVlan())),
-        icon: const Icon(Icons.add),
-        label: const Text('Tambah VLAN'),
-      ),
-      jarak,
-      Bagian(judul: 'Port lain', children: [
-        Medan(_trunk, 'Port trunk switch (opsional)', petunjuk: 'g0/1'),
+    return HalamanAlat(
+      judul: 'Generator VLAN Cisco',
+      modul: 'Modul 2',
+      children: [
+        for (var i = 0; i < _baris.length; i++) _kartuVlan(i),
+        OutlinedButton.icon(onPressed: () => setState(() => _baris.add(_BarisVlan())), icon: const Icon(Icons.add), label: const Text('Tambah VLAN')),
         jarak,
-        Medan(_ifRouter, 'Interface router ke switch (opsional)', petunjuk: 'g0/0'),
-      ]),
-      jarak,
-      TombolProses('Buat perintah', ikon: Icons.terminal_rounded, onTekan: _buat),
-      jarak,
-      if (_galat != null) KotakGalat(_galat!),
-      if (h != null) ...[
-        BlokKode(h.sw, judul: 'Switch'),
-        if (h.router != null) ...[jarak, BlokKode(h.router!, judul: 'Router')],
+        Bagian(
+          judul: 'Port lain',
+          children: [
+            Medan(_trunk, 'Port trunk switch (opsional)', petunjuk: 'g0/1'),
+            jarak,
+            Medan(_ifRouter, 'Interface router ke switch (opsional)', petunjuk: 'g0/0'),
+          ],
+        ),
         jarak,
-        const KotakInfo('Ketik perintah dari mode user (Switch>). Kalau pakai Packet Tracer, '
-            'tempel di tab CLI. Cek hasilnya dengan "show vlan brief" dan "show ip dhcp binding".'),
+        TombolProses('Buat perintah', ikon: Icons.terminal_rounded, onTekan: _buat),
+        jarak,
+        if (_galat != null) KotakGalat(_galat!),
+        if (h != null) ...[
+          BlokKode(h.sw, judul: 'Switch'),
+          if (h.router != null) ...[jarak, BlokKode(h.router!, judul: 'Router')],
+          jarak,
+          const KotakInfo(
+            'Ketik perintah dari mode user (Switch>). Kalau pakai Packet Tracer, '
+            'tempel di tab CLI. Cek hasilnya dengan "show vlan brief" dan "show ip dhcp binding".',
+          ),
+        ],
       ],
-    ]);
+    );
   }
 }

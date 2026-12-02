@@ -26,10 +26,7 @@ class HasilCisco {
   const HasilCisco(this.sw, this.router);
 }
 
-final _polaPort = RegExp(
-  r'^(fa|f|fastethernet|gi|g|gigabitethernet|e|eth|ethernet)\s*\d+(/\d+){1,2}(\s*-\s*\d+)?$',
-  caseSensitive: false,
-);
+final _polaPort = RegExp(r'^(fa|f|fastethernet|gi|g|gigabitethernet|e|eth|ethernet)\s*\d+(/\d+){1,2}(\s*-\s*\d+)?$', caseSensitive: false);
 
 // Rapikan daftar port, contoh "Fa0/1-5 , fa0/10" -> "fa0/1-5, fa0/10".
 String rapikanPort(String teks, String nama) {
@@ -43,14 +40,9 @@ String rapikanPort(String teks, String nama) {
   return daftar.join(', ');
 }
 
-String _perintahInterface(String port) =>
-    port.contains('-') || port.contains(',') ? 'interface range $port' : 'interface $port';
+String _perintahInterface(String port) => port.contains('-') || port.contains(',') ? 'interface range $port' : 'interface $port';
 
-HasilCisco buatKonfigCisco({
-  required List<VlanCisco> vlan,
-  String portTrunk = '',
-  String interfaceRouter = '',
-}) {
+HasilCisco buatKonfigCisco({required List<VlanCisco> vlan, String portTrunk = '', String interfaceRouter = ''}) {
   // Minimal satu VLAN
   if (vlan.isEmpty) throw const GalatInput('Tambahkan minimal satu VLAN dulu.');
 

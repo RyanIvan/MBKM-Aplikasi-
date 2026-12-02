@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'animasi.dart';
+
 /// Warna diambil dari app.css web MIKRO-NET biar aplikasi & web kelihatan satu keluarga.
 class Warna {
   static const primer = Color(0xFF1E4483);
@@ -22,17 +24,12 @@ class Warna {
 }
 
 ThemeData temaMikronet() {
-  final skema = ColorScheme.fromSeed(
-    seedColor: Warna.primer,
-    primary: Warna.primer,
-    secondary: Warna.aksen,
-    surface: Colors.white,
-    error: Warna.bahaya,
-  );
+  final skema = ColorScheme.fromSeed(seedColor: Warna.primer, primary: Warna.primer, secondary: Warna.aksen, surface: Colors.white, error: Warna.bahaya);
   return ThemeData(
     useMaterial3: true,
     colorScheme: skema,
     scaffoldBackgroundColor: Warna.latar,
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {TargetPlatform.android: TransisiGeser(), TargetPlatform.iOS: TransisiGeser()}),
     appBarTheme: const AppBarTheme(
       backgroundColor: Warna.hero,
       foregroundColor: Colors.white,
@@ -53,9 +50,18 @@ ThemeData temaMikronet() {
       filled: true,
       fillColor: const Color(0xFFF8FAFC),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Warna.garis)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Warna.garis)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Warna.primer, width: 1.6)),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Warna.garis),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Warna.garis),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Warna.primer, width: 1.6),
+      ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(

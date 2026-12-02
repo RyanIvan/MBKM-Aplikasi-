@@ -1,0 +1,765 @@
+{
+ "sumber": "Panduan praktikum MIKRO-NET P3, P5-P8",
+ "kartu": [
+  {
+   "kunci": "p3-14",
+   "modul": 3,
+   "topik": "MikroTik & Winbox",
+   "tahap": "Fase 1 · Tahap D · Mengatur IP pada PC1 dan PC2",
+   "judul": "Izinkan ping masuk di Windows",
+   "label": "Command Prompt (administrator)",
+   "kode": "netsh advfirewall firewall add rule name=\"Izinkan ping\" protocol=icmpv4:8,any dir=in action=allow",
+   "ket": "Windows Firewall memblokir ping masuk secara bawaan, sehingga ping antar-PC bisa gagal walaupun konfigurasi sudah benar. Buka Command Prompt dengan Run as administrator di PC1 dan PC2, lalu jalankan perintah berikut."
+  },
+  {
+   "kunci": "p3-15",
+   "modul": 3,
+   "topik": "MikroTik & Winbox",
+   "tahap": "Fase 1 · Tahap E · Uji koneksi antar-PC",
+   "judul": "Uji dari PC1",
+   "label": "Command Prompt PC1",
+   "kode": "ping 192.168.11.1\nping 192.168.22.1\nping 192.168.22.2",
+   "ket": "Buka Command Prompt di PC1, lalu ping secara berurutan: gateway sendiri, gateway jaringan lain, kemudian PC2."
+  },
+  {
+   "kunci": "p3-16",
+   "modul": 3,
+   "topik": "MikroTik & Winbox",
+   "tahap": "Fase 1 · Tahap E · Uji koneksi antar-PC",
+   "judul": "Uji dari PC2",
+   "label": "Command Prompt PC2",
+   "kode": "ping 192.168.22.1\nping 192.168.11.1\nping 192.168.11.2",
+   "ket": "Lakukan hal yang sama di PC2."
+  },
+  {
+   "kunci": "p3-18",
+   "modul": 3,
+   "topik": "MikroTik & Winbox",
+   "tahap": "Fase 1 · Tahap E · Uji koneksi antar-PC",
+   "judul": "Coba ping ke internet",
+   "label": "Command Prompt PC1",
+   "kode": "ping 8.8.8.8",
+   "ket": "Dari PC1, jalankan ping 8.8.8.8. Pada tahap ini hasilnya gagal karena router belum tersambung ke internet. Perhatikan pesan yang muncul."
+  },
+  {
+   "kunci": "p3-25",
+   "modul": 3,
+   "topik": "MikroTik & Winbox",
+   "tahap": "Fase 2 · Tahap G · Uji koneksi internet",
+   "judul": "Uji dari router",
+   "label": "Terminal Winbox",
+   "kode": "ping 8.8.8.8\nping google.com",
+   "ket": "Klik New Terminal di Winbox, lalu jalankan perintah berikut. Tekan Ctrl + C untuk menghentikan ping."
+  },
+  {
+   "kunci": "p3-26",
+   "modul": 3,
+   "topik": "MikroTik & Winbox",
+   "tahap": "Fase 2 · Tahap G · Uji koneksi internet",
+   "judul": "Uji dari PC1 dan PC2",
+   "label": "Command Prompt",
+   "kode": "ping 8.8.8.8\nping google.com",
+   "ket": "Dari Command Prompt PC1 dan PC2, jalankan ping ke 8.8.8.8 dan google.com. Simpan tangkapan layarnya untuk Pengumpulan (opsional)."
+  },
+  {
+   "kunci": "p3-28",
+   "modul": 3,
+   "topik": "MikroTik & Winbox",
+   "tahap": "Fase 2 · Tahap H · Firewall filter",
+   "judul": "Uji ping saat aturan aktif",
+   "label": "Command Prompt",
+   "kode": "ping 192.168.22.2   (dari PC1)\nping 192.168.11.2   (dari PC2)",
+   "ket": "Ping dari PC1 ke PC2, lalu dari PC2 ke PC1. Simpan tangkapan layarnya untuk Pengumpulan (opsional)."
+  },
+  {
+   "kunci": "p3-30",
+   "modul": 3,
+   "topik": "MikroTik & Winbox",
+   "tahap": "Penutup",
+   "judul": "Kumpulkan bukti dan rapikan perangkat",
+   "label": "Command Prompt (administrator)",
+   "kode": "netsh advfirewall firewall delete rule name=\"Izinkan ping\"",
+   "ket": "Unggah bukti ping pada langkah Pengumpulan. Setelah selesai, kembalikan pengaturan IPv4 di kedua PC menjadi Obtain an IP address automatically, lalu hapus izin ping dengan perintah berikut di Command Prompt…"
+  },
+  {
+   "kunci": "p5-1",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap A · Persiapan (10 menit)",
+   "judul": "Reset router tanpa konfigurasi bawaan",
+   "label": "Terminal",
+   "kode": "/system reset-configuration no-defaults=yes",
+   "ket": "Login Winbox lewat MAC address, lalu reset router tanpa konfigurasi default supaya tidak ada bridge atau DHCP bawaan yang mengganggu."
+  },
+  {
+   "kunci": "p5-4",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap A · Persiapan (10 menit)",
+   "judul": "Siapkan internet dari R-ISP",
+   "label": "Terminal",
+   "kode": "/ip dhcp-client add interface=ether1\n/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade",
+   "ket": "Router kelompok meminta IP dari R-ISP lewat ether1 dan membuat NAT supaya PC di belakangnya bisa ke internet."
+  },
+  {
+   "kunci": "p5-5",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap B · Uji awal tanpa VLAN (10 menit)",
+   "judul": "Buat bridge biasa",
+   "label": "Terminal",
+   "kode": "/interface bridge add name=bridge1 vlan-filtering=no\n/interface bridge port\nadd bridge=bridge1 interface=ether2\nadd bridge=bridge1 interface=ether3",
+   "ket": "Buat bridge1 tanpa VLAN, lalu masukkan ether2 dan ether3 ke dalamnya. Ini kondisi jaringan sekolah sebelum dipisah."
+  },
+  {
+   "kunci": "p5-6",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap B · Uji awal tanpa VLAN (10 menit)",
+   "judul": "Buktikan kedua PC saling terlihat",
+   "label": "CMD PC1",
+   "kode": "ping 192.168.50.12",
+   "ket": "Isi IP statis PC1 = 192.168.50.11/24 dan PC2 = 192.168.50.12/24, lalu ping dari PC1 ke PC2. Catat hasilnya di LKPD bagian B kolom \"Sebelum VLAN\"."
+  },
+  {
+   "kunci": "p5-8",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap C · Praktik 1: Bridge VLAN filtering (30 menit)",
+   "judul": "Atur port access dan trunk",
+   "label": "Terminal",
+   "kode": "/interface bridge port\nset [find interface=ether2] pvid=10 frame-types=admit-only-untagged-and-priority-tagged\nset [find interface=ether3] pvid=20 frame-types=admit-only-untagged-and-priority-tagged\nadd bridge=bridge1 interface=ether4 frame-types=admit-only-vlan-tagged",
+   "ket": "Di Bridge > Ports, ubah ether2 menjadi PVID 10 dan ether3 menjadi PVID 20 dengan frame types hanya untagged. Tambahkan ether4 sebagai trunk yang hanya menerima frame bertag."
+  },
+  {
+   "kunci": "p5-9",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap C · Praktik 1: Bridge VLAN filtering (30 menit)",
+   "judul": "Isi tabel Bridge VLAN",
+   "label": "Terminal",
+   "kode": "/interface bridge vlan\nadd bridge=bridge1 vlan-ids=10 tagged=bridge1,ether4 untagged=ether2\nadd bridge=bridge1 vlan-ids=20 tagged=bridge1,ether4 untagged=ether3",
+   "ket": "Di Bridge > VLANs, buat satu baris per VLAN. bridge1 dan ether4 menjadi tagged, port PC menjadi untagged."
+  },
+  {
+   "kunci": "p5-10",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap C · Praktik 1: Bridge VLAN filtering (30 menit)",
+   "judul": "Periksa sebelum lanjut",
+   "label": "Terminal",
+   "kode": "/interface bridge vlan print\n/interface bridge port print",
+   "ket": "Tampilkan tabel VLAN dan port, lalu cocokkan dengan rancangan di LKPD bagian A. VLAN Filtering BELUM diaktifkan."
+  },
+  {
+   "kunci": "p5-11",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap D · Praktik 2: Inter-VLAN routing (25 menit)",
+   "judul": "Buat interface VLAN dan IP gateway",
+   "label": "Terminal",
+   "kode": "/interface vlan\nadd name=vlan10-guru interface=bridge1 vlan-id=10\nadd name=vlan20-siswa interface=bridge1 vlan-id=20\n/ip address\nadd address=192.168.10.1/24 interface=vlan10-guru\nadd address=192.168.20.1/24 interface=vlan20-siswa",
+   "ket": "Interface VLAN dibuat di atas bridge1. IP di interface inilah yang menjadi gateway tiap VLAN."
+  },
+  {
+   "kunci": "p5-12",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap D · Praktik 2: Inter-VLAN routing (25 menit)",
+   "judul": "Buat DHCP server per VLAN",
+   "label": "Terminal",
+   "kode": "/ip pool\nadd name=pool-guru ranges=192.168.10.11-192.168.10.100\nadd name=pool-siswa ranges=192.168.20.11-192.168.20.200\n/ip dhcp-server\nadd name=dhcp-guru interface=vlan10-guru address-pool=pool-guru\nadd name=dhcp-siswa interface=vlan20-siswa address-pool=pool-siswa\n/ip dhcp-server network\nadd address=192.168.10.0/24 gateway=192.168.10.1 dns-server=8.8.8.8\nadd address=192.168.20.0/24 gateway=192.168.20.1 dns-server=8.8.8.8",
+   "ket": "Satu pool dan satu DHCP server untuk setiap interface VLAN. Bisa juga lewat IP > DHCP Server > DHCP Setup."
+  },
+  {
+   "kunci": "p5-13",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap D · Praktik 2: Inter-VLAN routing (25 menit)",
+   "judul": "Aktifkan VLAN Filtering (langkah terakhir)",
+   "label": "Terminal",
+   "kode": "/interface bridge set bridge1 vlan-filtering=yes",
+   "ket": "Pastikan Safe Mode masih menyala, lalu aktifkan VLAN Filtering di bridge1. Kalau Winbox putus dan tidak bisa masuk lagi, tunggu Safe Mode membatalkan perubahan, lalu periksa ulang tabel VLAN."
+  },
+  {
+   "kunci": "p5-14",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap D · Praktik 2: Inter-VLAN routing (25 menit)",
+   "judul": "Uji dan catat hasil",
+   "label": "CMD",
+   "kode": "ipconfig /renew\nipconfig\nping 192.168.10.1\nping 192.168.20.11\nping 8.8.8.8\ntracert 192.168.10.11",
+   "ket": "Di kedua PC jalankan ipconfig /renew, lalu lakukan pengujian berikut dan catat di LKPD bagian B. Kalau semua sesuai, matikan Safe Mode supaya konfigurasi tersimpan."
+  },
+  {
+   "kunci": "p5-16",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap E · Troubleshooting sesuai SOP (15 menit)",
+   "judul": "Telusuri dari lapisan bawah",
+   "label": "Terminal",
+   "kode": "/interface bridge port print\n/interface bridge vlan print\n/ip address print\n/ip dhcp-server print\n/ip firewall nat print",
+   "ket": "Periksa berurutan: kabel dan link, port bridge dan PVID, tabel Bridge VLAN, interface VLAN dan IP, DHCP server, lalu NAT dan firewall. Ubah satu hal setiap kali, lalu uji ulang."
+  },
+  {
+   "kunci": "p5-18",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap F · Uji trunk antarkelompok (10 menit)",
+   "judul": "Sambungkan ether4 dua kelompok",
+   "label": "Terminal kelompok A",
+   "kode": "/ip dhcp-server disable dhcp-guru",
+   "ket": "Dua kelompok bertetangga menyambungkan ether4 masing-masing dengan satu kabel. Kelompok A menonaktifkan DHCP server VLAN 10 miliknya."
+  },
+  {
+   "kunci": "p5-19",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap F · Uji trunk antarkelompok (10 menit)",
+   "judul": "Buktikan VLAN lewat trunk",
+   "label": "CMD PC1 kelompok A",
+   "kode": "ipconfig /renew\nipconfig",
+   "ket": "PC1 kelompok A menjalankan ipconfig /renew. Kalau trunk benar, PC1 kelompok A menerima IP 192.168.10.x dari DHCP kelompok B. PC VLAN 20 tidak boleh ikut menerima IP VLAN 10."
+  },
+  {
+   "kunci": "p5-20",
+   "modul": 5,
+   "topik": "VLAN",
+   "tahap": "Tahap F · Uji trunk antarkelompok (10 menit)",
+   "judul": "Ekspor konfigurasi lalu rapikan",
+   "label": "Terminal",
+   "kode": "/export file=kelompokX",
+   "ket": "Simpan konfigurasi untuk diunggah di langkah Pengumpulan, lalu download berkasnya dari menu Files. Setelah semua bukti tersimpan, reset router dan rapikan kabel."
+  },
+  {
+   "kunci": "p6-1",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap A · Persiapan topologi (10 menit)",
+   "judul": "Reset router dan sambungkan kabel",
+   "label": "Terminal",
+   "kode": "/system reset-configuration no-defaults=yes",
+   "ket": "Login Winbox lewat MAC address, reset router tanpa konfigurasi bawaan, lalu sambungkan ether1 ke SW ISP1, ether2 ke SW ISP2, dan ether3 ke SW LAN tempat PC1 dan PC2."
+  },
+  {
+   "kunci": "p6-2",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap A · Persiapan topologi (10 menit)",
+   "judul": "Pasang IP ketiga interface",
+   "label": "Terminal",
+   "kode": "/ip address\nadd address=10.10.1.11/24 interface=ether1\nadd address=10.10.2.11/24 interface=ether2\nadd address=192.168.10.1/24 interface=ether3\n/ip route add dst-address=0.0.0.0/0 gateway=10.10.1.1\n/ip dns set servers=8.8.8.8 allow-remote-requests=yes",
+   "ket": "Beri alamat WAN1, WAN2, dan LAN. Untuk sementara, internet hanya lewat WAN1; jalur kedua ditambahkan di Tahap D."
+  },
+  {
+   "kunci": "p6-3",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap A · Persiapan topologi (10 menit)",
+   "judul": "Buat DHCP server dan NAT",
+   "label": "Terminal",
+   "kode": "/ip pool add name=pool-lan ranges=192.168.10.11-192.168.10.50\n/ip dhcp-server add name=dhcp-lan interface=ether3 address-pool=pool-lan\n/ip dhcp-server network add address=192.168.10.0/24 gateway=192.168.10.1 dns-server=192.168.10.1\n/ip firewall nat\nadd chain=srcnat out-interface=ether1 action=masquerade\nadd chain=srcnat out-interface=ether2 action=masquerade",
+   "ket": "PC mendapat IP otomatis dari ether3. NAT masquerade dipasang di kedua WAN sekarang supaya tidak terlupa saat load balancing."
+  },
+  {
+   "kunci": "p6-4",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap A · Persiapan topologi (10 menit)",
+   "judul": "Uji internet dari PC",
+   "label": "CMD PC1 dan PC2",
+   "kode": "ipconfig /renew\nipconfig\nping 8.8.8.8",
+   "ket": "Di kedua PC jalankan perintah berikut. Catat hasilnya di LKPD bagian A."
+  },
+  {
+   "kunci": "p6-6",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap B · Praktik 1: Web proxy (20 menit)",
+   "judul": "Aktifkan web proxy",
+   "label": "Terminal",
+   "kode": "/ip proxy set enabled=yes port=8080 cache-on-disk=no",
+   "ket": "Di Winbox buka IP > Web Proxy, centang Enabled, isi Port 8080, lalu Apply. Cache di disk tidak dipakai supaya penyimpanan router aman."
+  },
+  {
+   "kunci": "p6-7",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap B · Praktik 1: Web proxy (20 menit)",
+   "judul": "Belokkan HTTP ke proxy (transparan)",
+   "label": "Terminal",
+   "kode": "/ip firewall nat add chain=dstnat src-address=192.168.10.0/24 protocol=tcp \\\n    dst-port=80 action=redirect to-ports=8080 comment=\"proxy transparan\"",
+   "ket": "Buat aturan NAT dstnat: lalu lintas TCP port 80 dari LAN dibelokkan ke port 8080. Port redirect harus sama dengan port proxy."
+  },
+  {
+   "kunci": "p6-8",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap B · Praktik 1: Web proxy (20 menit)",
+   "judul": "Blokir situs HTTP",
+   "label": "Terminal",
+   "kode": "/ip proxy access add dst-host=*example.com action=deny",
+   "ket": "Klik tombol Access pada jendela Web Proxy, lalu tambahkan aturan deny. Tanda bintang di depan nama domain ikut memblokir subdomainnya."
+  },
+  {
+   "kunci": "p6-9",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap B · Praktik 1: Web proxy (20 menit)",
+   "judul": "Blokir situs HTTPS dengan tls-host",
+   "label": "Terminal",
+   "kode": "/ip firewall filter add chain=forward src-address=192.168.10.0/24 protocol=tcp \\\n    dst-port=443 tls-host=*example.org action=reject reject-with=tcp-reset",
+   "ket": "HTTPS (port 443) terenkripsi sehingga tidak lewat web proxy. Blokir berdasarkan nama domain di firewall filter, lalu pastikan aturan ini berada di atas aturan accept pada chain forward."
+  },
+  {
+   "kunci": "p6-10",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap B · Praktik 1: Web proxy (20 menit)",
+   "judul": "Uji dan catat",
+   "label": "Terminal",
+   "kode": "/ip proxy connections print",
+   "ket": "Ulangi pengujian ketiga situs dari PC1 dan isi kolom \"Sesudah aturan blokir\". Periksa juga koneksi yang lewat proxy."
+  },
+  {
+   "kunci": "p6-12",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap C · Praktik 2: Manajemen bandwidth (25 menit)",
+   "judul": "Nonaktifkan FastTrack",
+   "label": "Terminal",
+   "kode": "/ip firewall filter disable [find action=fasttrack-connection]",
+   "ket": "FastTrack melewatkan proses queue. Kalau tidak dinonaktifkan, queue terlihat terpasang tetapi kecepatan tidak terbatas."
+  },
+  {
+   "kunci": "p6-13",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap C · Praktik 2: Manajemen bandwidth (25 menit)",
+   "judul": "Buat simple queue per PC",
+   "label": "Terminal",
+   "kode": "/queue simple\nadd name=PC1 target=192.168.10.11/32 max-limit=1M/2M\nadd name=PC2 target=192.168.10.12/32 max-limit=1M/2M",
+   "ket": "Batasi PC1 dan PC2 masing-masing upload 1 Mbps dan download 2 Mbps. Ingat formatnya: max-limit = upload/download."
+  },
+  {
+   "kunci": "p6-14",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap C · Praktik 2: Manajemen bandwidth (25 menit)",
+   "judul": "Ukur dengan simple queue",
+   "label": "Terminal",
+   "kode": "/queue simple print stats",
+   "ket": "Ulangi unduhan bersamaan. Amati kolom Rate di jendela Queues, lalu catat di baris \"Simple queue\"."
+  },
+  {
+   "kunci": "p6-15",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap C · Praktik 2: Manajemen bandwidth (25 menit)",
+   "judul": "Ganti dengan PCQ",
+   "label": "Terminal",
+   "kode": "/queue simple disable PC1,PC2\n/queue type\nadd name=pcq-up kind=pcq pcq-classifier=src-address\nadd name=pcq-down kind=pcq pcq-classifier=dst-address\n/queue simple add name=LAN-PCQ target=192.168.10.0/24 max-limit=4M/8M \\\n    queue=pcq-up/pcq-down",
+   "ket": "Nonaktifkan queue per PC, buat dua jenis antrean PCQ, lalu satu simple queue untuk seluruh LAN. Upload dikenali dari alamat asal, download dari alamat tujuan."
+  },
+  {
+   "kunci": "p6-17",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap D · Praktik 3: Load balancing dan failover (25 menit)",
+   "judul": "Tambahkan route kedua (ECMP)",
+   "label": "Terminal",
+   "kode": "/ip route set [find gateway=10.10.1.1] check-gateway=ping\n/ip route add dst-address=0.0.0.0/0 gateway=10.10.2.1 check-gateway=ping\n/ip route print",
+   "ket": "Aktifkan check-gateway pada route WAN1, lalu tambahkan default route WAN2 dengan distance yang sama. Dua route aktif dengan distance sama membentuk ECMP."
+  },
+  {
+   "kunci": "p6-18",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap D · Praktik 3: Load balancing dan failover (25 menit)",
+   "judul": "Amati pembagian lalu lintas",
+   "label": "Terminal",
+   "kode": "/tool torch interface=ether1\n/tool torch interface=ether2",
+   "ket": "PC1 dan PC2 membuka beberapa situs dan mengunduh bersamaan. Jalankan Torch di kedua WAN, lalu traceroute dari PC ke dua tujuan berbeda."
+  },
+  {
+   "kunci": "p6-19",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap D · Praktik 3: Load balancing dan failover (25 menit)",
+   "judul": "Uji failover: cabut kabel WAN1",
+   "label": "CMD PC1",
+   "kode": "ping -t 8.8.8.8",
+   "ket": "Jalankan ping -t 8.8.8.8 di PC1, lalu cabut kabel ether1. Hitung berapa detik ping terputus sebelum jalan lagi lewat WAN2."
+  },
+  {
+   "kunci": "p6-22",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap E · Troubleshooting sesuai SOP (15 menit)",
+   "judul": "Telusuri dari lapisan bawah",
+   "label": "Terminal",
+   "kode": "/interface print\n/ip address print\n/ip route print\n/ip firewall nat print\n/ip firewall filter print\n/ip proxy print\n/queue simple print",
+   "ket": "Periksa berurutan: kabel dan interface, IP, route, NAT, firewall, lalu fitur (proxy/queue). Ubah satu hal setiap kali, lalu uji ulang."
+  },
+  {
+   "kunci": "p6-24",
+   "modul": 6,
+   "topik": "Proxy, bandwidth, load balancing",
+   "tahap": "Tahap E · Troubleshooting sesuai SOP (15 menit)",
+   "judul": "Ekspor konfigurasi lalu rapikan",
+   "label": "Terminal",
+   "kode": "/export file=kelompokX",
+   "ket": "Simpan konfigurasi untuk diunggah di langkah Pengumpulan, lalu download berkasnya dari menu Files. Setelah semua bukti tersimpan, reset router dan rapikan kabel."
+  },
+  {
+   "kunci": "p7-1",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap A · Persiapan (15 menit)",
+   "judul": "Reset router tanpa konfigurasi bawaan",
+   "label": "Terminal",
+   "kode": "/system reset-configuration no-defaults=yes",
+   "ket": "Login Winbox lewat MAC address, lalu reset router supaya tidak ada IP, DHCP, atau rute bawaan yang mengganggu. Setelah router menyala, login lagi lewat MAC address."
+  },
+  {
+   "kunci": "p7-3",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap A · Persiapan (15 menit)",
+   "judul": "Pasang IP link dan LAN",
+   "label": "Terminal R1",
+   "kode": "/ip address add address=10.Z.12.1/30 interface=ether1\n/ip address add address=10.Z.13.1/30 interface=ether2\n/ip address add address=192.168.Z1.1/24 interface=ether3",
+   "ket": "Contoh untuk R1. R2 dan R3 memakai alamat sesuai kartu peta alamat zona."
+  },
+  {
+   "kunci": "p7-4",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap A · Persiapan (15 menit)",
+   "judul": "Atur IP PC dan uji ping awal",
+   "label": "Terminal R1",
+   "kode": "/ping 10.Z.12.2 count=4\n/ping 10.Z.13.2 count=4\n/ip route print",
+   "ket": "Isi IP statis PC sesuai LAN kelompok (misalnya 192.168.Z1.10/24, gateway 192.168.Z1.1). Dari terminal router, ping kedua router tetangga yang terhubung langsung."
+  },
+  {
+   "kunci": "p7-5",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap B · Praktik 1: Routing statis (25 menit)",
+   "judul": "Buktikan dulu: LAN lain belum terjangkau",
+   "label": "CMD PC1",
+   "kode": "ping 192.168.Z2.10",
+   "ket": "Dari PC kelompokmu, ping PC kelompok lain di zona yang sama. Hasilnya pasti gagal, karena router hanya mengenal jaringan yang terhubung langsung."
+  },
+  {
+   "kunci": "p7-6",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap B · Praktik 1: Routing statis (25 menit)",
+   "judul": "Tambahkan rute utama ke dua LAN lain",
+   "label": "Terminal R1",
+   "kode": "/ip route add dst-address=192.168.Z2.0/24 gateway=10.Z.12.2 comment=\"ke LAN R2\"\n/ip route add dst-address=192.168.Z3.0/24 gateway=10.Z.13.2 comment=\"ke LAN R3\"",
+   "ket": "Setiap router menulis rute ke dua LAN lain lewat router yang terhubung langsung. Di Winbox: IP > Routes > tombol tambah (+), isi Dst. Address dan Gateway."
+  },
+  {
+   "kunci": "p7-7",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap B · Praktik 1: Routing statis (25 menit)",
+   "judul": "Uji ping dan traceroute antar-PC",
+   "label": "CMD PC1",
+   "kode": "ping 192.168.Z2.10\nping 192.168.Z3.10\ntracert 192.168.Z2.10",
+   "ket": "Setelah ketiga router selesai, ping dan traceroute dari PC kelompokmu ke PC dua kelompok lain. Catat hop yang dilalui di LKPD bagian B.1."
+  },
+  {
+   "kunci": "p7-8",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap B · Praktik 1: Routing statis (25 menit)",
+   "judul": "Uji kabel putus tanpa cadangan",
+   "label": "CMD PC1",
+   "kode": "ping -t 192.168.Z2.10",
+   "ket": "Jalankan ping -t dari PC1 ke PC2, lalu cabut kabel link R1–R2. Amati: ping terus gagal karena rute statis tidak bisa mencari jalan lain. Catat di LKPD bagian B.3 baris pertama, lalu pasang kabel kembali."
+  },
+  {
+   "kunci": "p7-9",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap B · Praktik 1: Routing statis (25 menit)",
+   "judul": "Tambahkan floating static route (cadangan)",
+   "label": "Terminal R1",
+   "kode": "/ip route add dst-address=192.168.Z2.0/24 gateway=10.Z.13.2 distance=2 comment=\"cadangan ke LAN R2\"\n/ip route add dst-address=192.168.Z3.0/24 gateway=10.Z.12.2 distance=2 comment=\"cadangan ke LAN R3\"\n/ip route print",
+   "ket": "Rute cadangan melewati router ketiga dengan distance 2, sehingga baru dipakai kalau rute utama (distance 1) tidak aktif."
+  },
+  {
+   "kunci": "p7-10",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap B · Praktik 1: Routing statis (25 menit)",
+   "judul": "Uji kabel putus dengan cadangan",
+   "label": "CMD PC1",
+   "kode": "ping -t 192.168.Z2.10\ntracert 192.168.Z2.10",
+   "ket": "Ulangi ping -t dari PC1 ke PC2 lalu cabut kabel R1–R2. Hitung ping yang hilang, jalankan traceroute untuk melihat jalur baru lewat R3, lalu pasang kabel kembali. Catat di LKPD bagian B.3 baris kedua."
+  },
+  {
+   "kunci": "p7-11",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap C · Praktik 2: Routing dinamis OSPF (30 menit)",
+   "judul": "Nonaktifkan static route",
+   "label": "Terminal",
+   "kode": "/ip route disable [find where static]\n/ip route print",
+   "ket": "Static route (distance 1 dan 2) mengalahkan OSPF (distance 110). Nonaktifkan dulu supaya rute OSPF yang dipakai."
+  },
+  {
+   "kunci": "p7-12",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap C · Praktik 2: Routing dinamis OSPF (30 menit)",
+   "judul": "Buat instance dan area backbone",
+   "label": "Terminal R1",
+   "kode": "/routing ospf instance add name=default-v2 version=2 router-id=1.1.1.1\n/routing ospf area add name=backbone-v2 area-id=0.0.0.0 instance=default-v2",
+   "ket": "Setiap router membuat instance OSPF dengan router-id unik dan area backbone (0.0.0.0). Contoh R1 memakai 1.1.1.1, R2 memakai 2.2.2.2, dan R3 memakai 3.3.3.3."
+  },
+  {
+   "kunci": "p7-13",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap C · Praktik 2: Routing dinamis OSPF (30 menit)",
+   "judul": "Tentukan jaringan yang ikut OSPF",
+   "label": "Terminal R1",
+   "kode": "/routing ospf interface-template add area=backbone-v2 networks=10.Z.12.0/30,10.Z.13.0/30 type=ptp\n/routing ospf interface-template add area=backbone-v2 networks=192.168.Z1.0/24 passive",
+   "ket": "Interface-template menentukan jaringan yang ikut OSPF. Link antar-router memakai type ptp. LAN dibuat passive: jaringannya tetap diiklankan, tetapi tidak mengirim hello ke PC."
+  },
+  {
+   "kunci": "p7-14",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap C · Praktik 2: Routing dinamis OSPF (30 menit)",
+   "judul": "Verifikasi neighbor dan rute OSPF",
+   "label": "Terminal",
+   "kode": "/routing ospf neighbor print\n/ip route print where ospf",
+   "ket": "Tunggu beberapa detik, lalu periksa neighbor dan rute yang dipelajari. Status neighbor yang benar adalah Full, dan rute ke dua LAN lain muncul dengan flag DAo."
+  },
+  {
+   "kunci": "p7-15",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap C · Praktik 2: Routing dinamis OSPF (30 menit)",
+   "judul": "Uji ping dan bandingkan tabel routing",
+   "label": "CMD PC1",
+   "kode": "ping 192.168.Z2.10\nping 192.168.Z3.10\ntracert 192.168.Z3.10",
+   "ket": "Ping dan traceroute lagi ke kedua LAN lain. Bandingkan tabel routing sekarang dengan saat memakai static route: siapa yang membuat rutenya, dan berapa distance-nya? Catat di LKPD bagian B.2."
+  },
+  {
+   "kunci": "p7-16",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap D · Uji failover OSPF (10 menit)",
+   "judul": "Cabut link R1–R2 saat ping berjalan",
+   "label": "CMD PC1",
+   "kode": "ping -t 192.168.Z2.10",
+   "ket": "Jalankan ping -t dari PC1 ke PC2, lalu cabut kabel link R1–R2. Pencatat menghitung jumlah ping yang hilang sampai balasan muncul lagi."
+  },
+  {
+   "kunci": "p7-17",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap D · Uji failover OSPF (10 menit)",
+   "judul": "Lihat jalur dan tabel routing yang baru",
+   "label": "CMD PC1 dan terminal R1",
+   "kode": "tracert 192.168.Z2.10\n/ip route print where dst-address=192.168.Z2.0/24",
+   "ket": "Saat kabel masih tercabut, jalankan traceroute dan lihat tabel routing R1. Rute OSPF ke LAN R2 sekarang lewat R3. Setelah itu pasang kabel kembali dan amati rute kembali ke jalur langsung."
+  },
+  {
+   "kunci": "p7-19",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap E · Troubleshooting sesuai SOP (20 menit)",
+   "judul": "Telusuri dari lapisan bawah ke atas",
+   "label": "Terminal",
+   "kode": "/interface print\n/ip address print\n/ip route print\n/routing ospf neighbor print\n/routing ospf interface-template print\n/log print where topics~\"ospf\"",
+   "ket": "Periksa berurutan: kabel dan interface, IP address, ping ke tetangga, tabel routing (rute pergi dan balik), lalu protokol routing (neighbor, interface-template, area, router-id, MTU). Ubah satu hal setiap kali, lalu uji…"
+  },
+  {
+   "kunci": "p7-21",
+   "modul": 7,
+   "topik": "Routing",
+   "tahap": "Tahap F · Ekspor dan rapikan (penutup)",
+   "judul": "Ekspor konfigurasi lalu rapikan",
+   "label": "Terminal",
+   "kode": "/export file=kelompokX",
+   "ket": "Simpan konfigurasi untuk diunggah di langkah Pengumpulan, lalu download berkasnya dari menu Files. Setelah semua bukti tersimpan, reset router dan rapikan kabel."
+  },
+  {
+   "kunci": "p8-1",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap A · Persiapan (10 menit)",
+   "judul": "Reset router tanpa konfigurasi bawaan",
+   "label": "Terminal",
+   "kode": "/system reset-configuration no-defaults=yes",
+   "ket": "Login Winbox lewat MAC address, lalu reset router tanpa konfigurasi default supaya tidak ada NAT atau DHCP bawaan yang membuat hasil uji menyesatkan."
+  },
+  {
+   "kunci": "p8-3",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap A · Persiapan (10 menit)",
+   "judul": "Beri nama router",
+   "label": "Terminal",
+   "kode": "/system identity set name=R-KelompokX",
+   "ket": "Setelah router menyala, login lagi lewat MAC address dan beri identitas sesuai kelompok supaya tidak tertukar saat saling menguji."
+  },
+  {
+   "kunci": "p8-4",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap B · Praktik 1: Internet gateway (25 menit)",
+   "judul": "Pasang IP WAN, default route, dan DNS",
+   "label": "Terminal",
+   "kode": "/ip address add address=10.10.10.1X/24 interface=ether1 comment=WAN\n/ip route add dst-address=0.0.0.0/0 gateway=10.10.10.1\n/ip dns set servers=10.10.10.1,8.8.8.8 allow-remote-requests=yes",
+   "ket": "Di Winbox: IP > Addresses untuk ether1, IP > Routes (Dst. Address 0.0.0.0/0, Gateway 10.10.10.1), dan IP > DNS dengan Allow Remote Requests dicentang. Alamat WAN ditulis 10.10.10.1X, misalnya kelompok 3 memakai…"
+  },
+  {
+   "kunci": "p8-5",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap B · Praktik 1: Internet gateway (25 menit)",
+   "judul": "Uji dari router",
+   "label": "Terminal",
+   "kode": "/ping 10.10.10.1 count=4\n/ping 8.8.8.8 count=4\n/ip route print",
+   "ket": "Router sendiri harus sudah bisa ke internet sebelum melayani PC. Ping gateway ISP lalu ping 8.8.8.8 dari terminal router."
+  },
+  {
+   "kunci": "p8-6",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap B · Praktik 1: Internet gateway (25 menit)",
+   "judul": "Pasang IP LAN dan DHCP server",
+   "label": "Terminal",
+   "kode": "/ip address add address=192.168.X0.1/24 interface=ether2 comment=LAN\n/ip pool add name=pool-lan ranges=192.168.X0.11-192.168.X0.50\n/ip dhcp-server add name=dhcp-lan interface=ether2 address-pool=pool-lan disabled=no\n/ip dhcp-server network add address=192.168.X0.0/24 gateway=192.168.X0.1 \\\n    dns-server=192.168.X0.1",
+   "ket": "Alamat LAN menjadi gateway PC. DHCP server membagikan alamat 192.168.X0.11–.50 lengkap dengan gateway dan DNS router. Bisa juga lewat IP > DHCP Server > DHCP Setup."
+  },
+  {
+   "kunci": "p8-7",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap B · Praktik 1: Internet gateway (25 menit)",
+   "judul": "Uji dari PC sebelum NAT",
+   "label": "CMD PC klien",
+   "kode": "ipconfig /renew\nipconfig /all\nping 192.168.X0.1\nping 10.10.10.1\nping 8.8.8.8\nnslookup mikrotik.com",
+   "ket": "Atur PC klien ke Obtain an IP address automatically, lalu jalankan pengujian berikut. Catat hasilnya apa adanya di LKPD bagian B.1 kolom \"Sebelum NAT\", termasuk yang gagal."
+  },
+  {
+   "kunci": "p8-8",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap C · Praktik 2: NAT dan connection tracking (20 menit)",
+   "judul": "Pasang NAT masquerade",
+   "label": "Terminal",
+   "kode": "/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade \\\n    comment=\"NAT internet\"",
+   "ket": "Di IP > Firewall > NAT tambahkan aturan: Chain srcnat, Out. Interface ether1, Action masquerade."
+  },
+  {
+   "kunci": "p8-9",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap C · Praktik 2: NAT dan connection tracking (20 menit)",
+   "judul": "Uji ulang dari PC",
+   "label": "CMD PC klien",
+   "kode": "ping 10.10.10.1\nping 8.8.8.8\nnslookup mikrotik.com\ntracert 8.8.8.8",
+   "ket": "Ulangi pengujian yang sama dan isi kolom \"Sesudah masquerade\" di LKPD bagian B.1. Bandingkan dengan hasil sebelum NAT."
+  },
+  {
+   "kunci": "p8-10",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap C · Praktik 2: NAT dan connection tracking (20 menit)",
+   "judul": "Amati tabel koneksi dan Torch",
+   "label": "Terminal",
+   "kode": "/ip firewall connection print where dst-address~\"8.8.8.8\"\n/tool torch interface=ether1\n/tool traceroute 8.8.8.8",
+   "ket": "Saat PC membuka situs web, lihat IP > Firewall > Connections dan Tools > Torch pada ether1. Catat dua baris koneksi di LKPD bagian B.2: alamat asal dari PC dan alamat setelah diterjemahkan router."
+  },
+  {
+   "kunci": "p8-11",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap C · Praktik 2: NAT dan connection tracking (20 menit)",
+   "judul": "Ganti masquerade dengan src-nat",
+   "label": "Terminal",
+   "kode": "/ip firewall nat disable [find comment=\"NAT internet\"]\n/ip firewall nat add chain=srcnat src-address=192.168.X0.0/24 \\\n    out-interface=ether1 action=src-nat to-addresses=10.10.10.1X \\\n    comment=\"NAT statis\"",
+   "ket": "Karena WAN praktik ini statis, masquerade dapat diganti src-nat beralamat tetap. Nonaktifkan aturan lama, tambahkan aturan baru, lalu uji ulang dari PC."
+  },
+  {
+   "kunci": "p8-12",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap D · Praktik 3: Port forwarding (25 menit)",
+   "judul": "Siapkan laptop server",
+   "label": "CMD laptop server",
+   "kode": "python -m http.server 80",
+   "ket": "Isi IP statis 192.168.X0.100/24 dengan gateway dan DNS 192.168.X0.1. Buat folder berisi index.html sederhana (misalnya nama kelompok), buka Command Prompt di folder itu, lalu jalankan web server."
+  },
+  {
+   "kunci": "p8-14",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap D · Praktik 3: Port forwarding (25 menit)",
+   "judul": "Buat aturan dstnat",
+   "label": "Terminal",
+   "kode": "/ip firewall nat add chain=dstnat in-interface=ether1 protocol=tcp \\\n    dst-port=8080 action=dst-nat to-addresses=192.168.X0.100 \\\n    to-ports=80 comment=\"forward web\"",
+   "ket": "Di IP > Firewall > NAT tambahkan aturan: Chain dstnat, In. Interface ether1, Protocol tcp, Dst. Port 8080, Action dst-nat, To Addresses 192.168.X0.100, To Ports 80."
+  },
+  {
+   "kunci": "p8-15",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap D · Praktik 3: Port forwarding (25 menit)",
+   "judul": "Uji dari jaringan ISP",
+   "label": "Browser laptop penguji",
+   "kode": "http://10.10.10.1X:8080",
+   "ket": "Penguji membuka http://10.10.10.1X:8080 dari laptop penguji. Setelah berhasil, buka juga layanan kelompok lain, lalu coba alamat yang sama dari PC klien di LAN sendiri. Catat semuanya di LKPD bagian B.3."
+  },
+  {
+   "kunci": "p8-16",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap D · Praktik 3: Port forwarding (25 menit)",
+   "judul": "Pikirkan keamanannya",
+   "label": "Contoh: hanya laptop penguji yang boleh",
+   "kode": "/ip firewall nat set [find comment=\"forward web\"] src-address=10.10.10.200",
+   "ket": "Port forwarding membuka pintu dari internet ke dalam LAN. Jangan pernah meneruskan port manajemen router (Winbox 8291, SSH 22, Telnet 23). Bila layanan hanya untuk pihak tertentu, tambahkan src-address pada aturan…"
+  },
+  {
+   "kunci": "p8-18",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap E · Troubleshooting sesuai SOP (20 menit)",
+   "judul": "Uji dari dekat ke jauh",
+   "label": "CMD PC klien",
+   "kode": "ping 192.168.X0.1\nping 10.10.10.1\nping 8.8.8.8\nnslookup mikrotik.com",
+   "ket": "Jalankan pengujian berurutan dari PC. Langkah pertama yang gagal menunjukkan di bagian mana masalahnya."
+  },
+  {
+   "kunci": "p8-19",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap E · Troubleshooting sesuai SOP (20 menit)",
+   "judul": "Periksa dari lapisan bawah",
+   "label": "Terminal",
+   "kode": "/interface print\n/ip address print\n/ip route print\n/ip firewall nat print stats\n/ip firewall filter print\n/ip dns print",
+   "ket": "Periksa berurutan: kabel dan interface, IP address, route, NAT, firewall filter, lalu DNS. Lihat counter Packets pada aturan NAT. Ubah satu hal setiap kali, lalu uji ulang."
+  },
+  {
+   "kunci": "p8-21",
+   "modul": 8,
+   "topik": "NAT & gateway",
+   "tahap": "Tahap E · Troubleshooting sesuai SOP (20 menit)",
+   "judul": "Ekspor konfigurasi lalu rapikan",
+   "label": "Terminal",
+   "kode": "/export file=kelompokX",
+   "ket": "Simpan konfigurasi untuk diunggah di langkah Pengumpulan, lalu download berkasnya dari menu Files. Setelah semua bukti tersimpan, matikan web server (Ctrl+C), reset router, dan rapikan kabel."
+  }
+ ]
+}
