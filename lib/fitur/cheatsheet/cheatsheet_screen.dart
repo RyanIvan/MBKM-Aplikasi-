@@ -235,19 +235,22 @@ class _KartuPerintah extends StatelessWidget {
                   Container(
                     width: double.infinity,
                     decoration: BoxDecoration(color: Warna.tinta, borderRadius: BorderRadius.circular(10)),
-                    child: Stack(
+                    // Tombol salin punya kolom sendiri, jadi baris perintah yang panjang tidak tertimpa ikonnya.
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.fromLTRB(12, 12, 48, 12),
-                          child: SelectableText(
-                            kartu.kode,
-                            style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5, height: 1.45, color: Color(0xFFE6EDF7)),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                            child: SelectableText(
+                              kartu.kode,
+                              style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5, height: 1.45, color: Color(0xFFE6EDF7)),
+                            ),
                           ),
                         ),
-                        Positioned(
-                          top: 2,
-                          right: 2,
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2, right: 2),
                           child: IconButton(
                             tooltip: 'Salin',
                             onPressed: onSalin,
