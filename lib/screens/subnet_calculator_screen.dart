@@ -227,7 +227,7 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: _quickPrefixes.length,
-                        separatorBuilder: (_, __) => const SizedBox(width: 8),
+                        separatorBuilder: (_, _) => const SizedBox(width: 8),
                         itemBuilder: (context, index) {
                           int itemPrefix = _quickPrefixes[index];
                           bool isSelected = _prefix == itemPrefix;
