@@ -52,7 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
         await Sesi.i.perbaruiPengguna(Pengguna.dariJson(Map<String, dynamic>.from(saya['data'] as Map)));
       } catch (_) {}
       if (!mounted) return;
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => DashboardScreen(userName: Sesi.i.pengguna!.nama, userClass: Sesi.i.pengguna!.kelas?.nama ?? '-')));
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const DashboardScreen()));
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.kode == 422) {

@@ -50,7 +50,7 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       title: 'MIKRONET',
       theme: temaMikronet(),
-      home: Sesi.i.masuk ? DashboardScreen(userName: Sesi.i.pengguna!.nama, userClass: Sesi.i.pengguna!.kelas?.nama ?? '-') : const LoginScreen(),
+      home: Sesi.i.masuk ? const DashboardScreen() : const LoginScreen(),
     );
   }
 }
