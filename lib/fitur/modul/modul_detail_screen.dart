@@ -5,6 +5,8 @@ import '../../core/tema.dart';
 import '../../core/ui.dart';
 import '../../data/model/modul.dart';
 import '../beranda/modul_layanan.dart';
+import 'pdf_screen.dart';
+import 'unduhan_layanan.dart';
 
 /// Detail satu modul: tujuan pembelajaran dan enam langkah belajar.
 /// Data dari GET /modul/{id}, ikut dicache supaya bisa dibuka offline.
