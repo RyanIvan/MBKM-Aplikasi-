@@ -4,6 +4,7 @@ import '../core/sesi.dart';
 import '../core/tema.dart';
 import '../fitur/alat/alat_screen.dart';
 import '../fitur/beranda/beranda_screen.dart';
+import '../fitur/modul/unduhan_screen.dart';
 
 /// Kerangka utama setelah login: navigasi bawah, isinya beda untuk siswa dan guru.
 class DashboardScreen extends StatefulWidget {
@@ -32,6 +33,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       : const [
           _Tab('Beranda', Icons.home_outlined, Icons.home_rounded, BerandaScreen()),
           _Tab('Alat TKJ', Icons.handyman_outlined, Icons.handyman_rounded, AlatScreen()),
+          _Tab('Unduhan', Icons.download_for_offline_outlined, Icons.download_for_offline_rounded, UnduhanScreen()),
         ];
 
   @override
