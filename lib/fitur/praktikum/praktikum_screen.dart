@@ -54,7 +54,7 @@ class _PraktikumScreenState extends State<PraktikumScreen> {
       final p = h.data;
       final n = p.semuaLangkah.length;
       // lanjut dari langkah terakhir, kalau sudah selesai langsung ke ringkasan
-      final awal = p.kemajuan.selesai ? n : p.kemajuan.langkah.clamp(0, n);
+      final awal = p.kemajuan.selesai ? n : (p.kemajuan.langkah - 1).clamp(0, n == 0 ? 0 : n - 1);
       _pc?.dispose();
       setState(() {
         _p = p;
