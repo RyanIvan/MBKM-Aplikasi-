@@ -5,6 +5,7 @@ import '../../core/tema.dart';
 import '../../core/ui.dart';
 import '../../data/model/modul.dart';
 import '../beranda/modul_layanan.dart';
+import '../praktikum/praktikum_screen.dart';
 import 'pdf_screen.dart';
 import 'unduhan_layanan.dart';
 
@@ -71,6 +72,8 @@ class _ModulDetailScreenState extends State<ModulDetailScreen> {
           builder: (_) => _PilihanMateri(modul: m),
         );
         return;
+      case 'praktikum':
+        await buka(context, PraktikumScreen(modulId: m.id, judulModul: m.judul));
     }
     // status langkah bisa berubah setelah balik
     _muat();
