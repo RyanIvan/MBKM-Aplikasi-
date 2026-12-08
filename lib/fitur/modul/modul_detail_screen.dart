@@ -5,6 +5,7 @@ import '../../core/tema.dart';
 import '../../core/ui.dart';
 import '../../data/model/modul.dart';
 import '../beranda/modul_layanan.dart';
+import '../pengumpulan/pengumpulan_screen.dart';
 import '../praktikum/praktikum_screen.dart';
 import 'pdf_screen.dart';
 import 'unduhan_layanan.dart';
@@ -74,6 +75,8 @@ class _ModulDetailScreenState extends State<ModulDetailScreen> {
         return;
       case 'praktikum':
         await buka(context, PraktikumScreen(modulId: m.id, judulModul: m.judul));
+      case 'lkpd':
+        await buka(context, PengumpulanScreen(modulId: m.id, judulModul: m.judul));
     }
     // status langkah bisa berubah setelah balik
     _muat();
