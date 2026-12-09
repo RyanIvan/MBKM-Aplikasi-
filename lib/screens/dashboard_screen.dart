@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../core/sesi.dart';
 import '../core/tema.dart';
 import '../fitur/alat/alat_screen.dart';
+import '../fitur/bank_soal/bank_soal_screen.dart';
 import '../fitur/beranda/beranda_screen.dart';
+import '../fitur/guru_kelas/kelas_screen.dart';
 import '../fitur/modul/unduhan_screen.dart';
 
 /// Kerangka utama setelah login: navigasi bawah, isinya beda untuk siswa dan guru.
@@ -28,6 +30,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   List<_Tab> get _tabs => Sesi.i.guru
       ? const [
+          _Tab('Kelas', Icons.groups_outlined, Icons.groups_rounded, KelasScreen()),
+          _Tab('Bank Soal', Icons.quiz_outlined, Icons.quiz_rounded, BankSoalScreen()),
           _Tab('Alat TKJ', Icons.handyman_outlined, Icons.handyman_rounded, AlatScreen()),
         ]
       : const [
