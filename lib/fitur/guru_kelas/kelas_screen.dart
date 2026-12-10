@@ -8,6 +8,7 @@ import '../../core/tema.dart';
 import '../../core/ui.dart';
 import '../../data/db_lokal.dart';
 import '../../data/model/guru.dart';
+import '../../screens/notifikasi_screen.dart';
 import 'rekap_screen.dart';
 
 /// Tab pertama guru: daftar kelas yang diajar.
@@ -85,6 +86,13 @@ class _KelasScreenState extends State<KelasScreen> {
           Text(_sapaan),
           const Text('Kelas yang kamu ajar', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: Colors.white70)),
         ]),
+        actions: [
+          IconButton(
+            tooltip: 'Notifikasi',
+            icon: const Icon(Icons.notifications_outlined),
+            onPressed: () => buka(context, const NotifikasiScreen()),
+          ),
+        ],
       ),
       body: _isi(),
     );
