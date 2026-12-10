@@ -5,6 +5,7 @@ import '../core/tema.dart';
 import '../fitur/alat/alat_screen.dart';
 import '../fitur/bank_soal/bank_soal_screen.dart';
 import '../fitur/beranda/beranda_screen.dart';
+import '../fitur/diskusi/diskusi_screen.dart';
 import '../fitur/guru_kelas/kelas_screen.dart';
 import '../fitur/modul/unduhan_screen.dart';
 
@@ -32,10 +33,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ? const [
           _Tab('Kelas', Icons.groups_outlined, Icons.groups_rounded, KelasScreen()),
           _Tab('Bank Soal', Icons.quiz_outlined, Icons.quiz_rounded, BankSoalScreen()),
+          _Tab('Diskusi', Icons.forum_outlined, Icons.forum_rounded, DiskusiScreen()),
           _Tab('Alat TKJ', Icons.handyman_outlined, Icons.handyman_rounded, AlatScreen()),
         ]
       : const [
           _Tab('Beranda', Icons.home_outlined, Icons.home_rounded, BerandaScreen()),
+          _Tab('Diskusi', Icons.forum_outlined, Icons.forum_rounded, DiskusiScreen()),
           _Tab('Alat TKJ', Icons.handyman_outlined, Icons.handyman_rounded, AlatScreen()),
           _Tab('Unduhan', Icons.download_for_offline_outlined, Icons.download_for_offline_rounded, UnduhanScreen()),
         ];

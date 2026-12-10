@@ -5,6 +5,7 @@ import '../../core/tema.dart';
 import '../../core/ui.dart';
 import '../../data/model/modul.dart';
 import '../beranda/modul_layanan.dart';
+import '../diskusi/diskusi_screen.dart';
 import '../pengumpulan/pengumpulan_screen.dart';
 import '../praktikum/praktikum_screen.dart';
 import 'pdf_screen.dart';
@@ -171,6 +172,15 @@ class _ModulDetailScreenState extends State<ModulDetailScreen> {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: _KartuLangkah(no: i + 1, langkah: m.langkah[i], onTap: () => _ketukLangkah(m, m.langkah[i])),
             ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: OutlinedButton.icon(
+            onPressed: () => buka(context, DiskusiScreen(modulId: m.id, judul: 'Diskusi Modul ${m.nomor}')),
+            icon: const Icon(Icons.forum_outlined),
+            label: const Text('Diskusi modul ini'),
+            style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+          ),
+        ),
       ],
     );
   }
