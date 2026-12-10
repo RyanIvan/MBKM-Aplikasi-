@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/animasi.dart';
 import '../../core/rute.dart';
 import '../../core/tema.dart';
 import '../../core/ui.dart';
@@ -24,12 +25,7 @@ class DiskusiScreen extends StatefulWidget {
 }
 
 class _DiskusiScreenState extends State<DiskusiScreen> {
-  static const _saringan = <(String, String?)>[
-    ('Semua', null),
-    ('Belum dijawab', 'belum'),
-    ('Pertanyaanku', 'saya'),
-    ('Selesai', 'selesai'),
-  ];
+  static const _saringan = <(String, String?)>[('Semua', null), ('Belum dijawab', 'belum'), ('Pertanyaanku', 'saya'), ('Selesai', 'selesai')];
 
   final _cari = TextEditingController();
   Timer? _tunda;
@@ -133,67 +129,65 @@ class _DiskusiScreenState extends State<DiskusiScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(widget.judul ?? 'Ruang Diskusi')),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _tanya,
-        icon: const Icon(Icons.add_comment_outlined),
-        label: const Text('Tanya'),
-      ),
-      body: Column(children: [
-        // kotak cari
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: TextField(
-            controller: _cari,
-            onChanged: _saatCari,
-            textInputAction: TextInputAction.search,
-            onSubmitted: (_) => _muat(),
-            decoration: InputDecoration(
-              hintText: 'Cari pertanyaan...',
-              prefixIcon: const Icon(Icons.search),
-              suffixIcon: ListenableBuilder(
-                listenable: _cari,
-                builder: (_, _) => _cari.text.isEmpty
-                    ? const SizedBox.shrink()
-                    : IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: () {
-                          _cari.clear();
-                          _muat();
-                        },
-                      ),
+      floatingActionButton: FloatingActionButton.extended(onPressed: _tanya, icon: const Icon(Icons.add_comment_outlined), label: const Text('Tanya')),
+      body: Column(
+        children: [
+          // kotak cari
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: TextField(
+              controller: _cari,
+              onChanged: _saatCari,
+              textInputAction: TextInputAction.search,
+              onSubmitted: (_) => _muat(),
+              decoration: InputDecoration(
+                hintText: 'Cari pertanyaan...',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: ListenableBuilder(
+                  listenable: _cari,
+                  builder: (_, _) => _cari.text.isEmpty
+                      ? const SizedBox.shrink()
+                      : IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: () {
+                            _cari.clear();
+                            _muat();
+                          },
+                        ),
+                ),
               ),
             ),
           ),
-        ),
-        // chip saringan
-        SizedBox(
-          height: 48,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            children: [
-              for (final (label, nilai) in _saringan)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(
-                    label: Text(label),
-                    selected: _status == nilai,
-                    onSelected: (_) {
-                      if (_status == nilai) return;
-                      setState(() {
-                        _status = nilai;
-                        _topik = [];
-                      });
-                      _muat();
-                    },
+          // chip saringan
+          SizedBox(
+            height: 48,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              children: [
+                for (final (label, nilai) in _saringan)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(label),
+                      selected: _status == nilai,
+                      onSelected: (_) {
+                        if (_status == nilai) return;
+                        setState(() {
+                          _status = nilai;
+                          _topik = [];
+                        });
+                        _muat();
+                      },
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
-        if (_offline != null) PitaOffline(waktu: _offline!),
-        Expanded(child: _daftar()),
-      ]),
+          if (_offline != null) PitaOffline(waktu: _offline!),
+          Expanded(child: _daftar()),
+        ],
+      ),
     );
   }
 
@@ -205,13 +199,16 @@ class _DiskusiScreenState extends State<DiskusiScreen> {
     return RefreshIndicator(
       onRefresh: () => _muat(diam: true),
       child: _topik.isEmpty
-          ? ListView(physics: const AlwaysScrollableScrollPhysics(), children: [
-              const SizedBox(height: 60),
-              Kosong(
-                ikon: Icons.forum_outlined,
-                teks: _cari.text.isNotEmpty || _status != null ? 'Tidak ada topik yang cocok.' : 'Belum ada diskusi. Yuk jadi yang pertama bertanya!',
-              ),
-            ])
+          ? ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              children: [
+                const SizedBox(height: 60),
+                Kosong(
+                  ikon: Icons.forum_outlined,
+                  teks: _cari.text.isNotEmpty || _status != null ? 'Tidak ada topik yang cocok.' : 'Belum ada diskusi. Yuk jadi yang pertama bertanya!',
+                ),
+              ],
+            )
           : ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 96),
@@ -225,7 +222,13 @@ class _DiskusiScreenState extends State<DiskusiScreen> {
                         : OutlinedButton(onPressed: _muatBerikut, child: const Text('Muat lagi')),
                   );
                 }
-                return _KartuTopik(topik: _topik[i], ketuk: () => _bukaTopik(_topik[i].id));
+                return Muncul(
+                  key: ValueKey(_topik[i].id),
+                  urutan: i,
+                  child: TekanMengecil(
+                    child: _KartuTopik(topik: _topik[i], ketuk: () => _bukaTopik(_topik[i].id)),
+                  ),
+                );
               },
             ),
     );
@@ -248,30 +251,66 @@ class _KartuTopik extends StatelessWidget {
         onTap: ketuk,
         child: Padding(
           padding: const EdgeInsets.all(14),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              if (t.disematkan) const Padding(padding: EdgeInsets.only(right: 6, top: 2), child: Icon(Icons.push_pin_rounded, size: 16, color: Warna.aksen)),
-              Expanded(
-                child: Text(t.judul, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: Warna.tinta)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (t.disematkan)
+                    const Padding(
+                      padding: EdgeInsets.only(right: 6, top: 2),
+                      child: Icon(Icons.push_pin_rounded, size: 16, color: Warna.aksen),
+                    ),
+                  Expanded(
+                    child: Text(
+                      t.judul,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: Warna.tinta),
+                    ),
+                  ),
+                  if (t.selesai)
+                    const Padding(
+                      padding: EdgeInsets.only(left: 6),
+                      child: Icon(Icons.check_circle_rounded, size: 20, color: Warna.ok),
+                    ),
+                ],
               ),
-              if (t.selesai) const Padding(padding: EdgeInsets.only(left: 6), child: Icon(Icons.check_circle_rounded, size: 20, color: Warna.ok)),
-            ]),
-            const SizedBox(height: 4),
-            Text(t.isi, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Warna.redup, fontSize: 13)),
-            const SizedBox(height: 10),
-            Row(children: [
-              Flexible(child: Text(t.penulis.nama, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Warna.tinta))),
-              if (t.penulis.guru) const LencanaGuru(),
-              const Spacer(),
-              Text(waktuLalu(t.aktivitasPada), style: const TextStyle(fontSize: 11, color: Warna.redup)),
-            ]),
-            const SizedBox(height: 6),
-            Wrap(spacing: 12, runSpacing: 4, children: [
-              if (t.modulNomor != null) LabelKecil(ikon: Icons.menu_book_outlined, teks: 'Modul ${t.modulNomor}', warna: Warna.primer),
-              LabelKecil(ikon: Icons.groups_outlined, teks: t.ruangNama ?? 'Semua kelas'),
-              LabelKecil(ikon: Icons.chat_bubble_outline_rounded, teks: '${t.jumlahBalasan} balasan', warna: t.dijawabGuru ? Warna.ok : Warna.redup),
-            ]),
-          ]),
+              const SizedBox(height: 4),
+              Text(
+                t.isi,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: Warna.redup, fontSize: 13),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      t.penulis.nama,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Warna.tinta),
+                    ),
+                  ),
+                  if (t.penulis.guru) const LencanaGuru(),
+                  const Spacer(),
+                  Text(waktuLalu(t.aktivitasPada), style: const TextStyle(fontSize: 11, color: Warna.redup)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 12,
+                runSpacing: 4,
+                children: [
+                  if (t.modulNomor != null) LabelKecil(ikon: Icons.menu_book_outlined, teks: 'Modul ${t.modulNomor}', warna: Warna.primer),
+                  LabelKecil(ikon: Icons.groups_outlined, teks: t.ruangNama ?? 'Semua kelas'),
+                  LabelKecil(ikon: Icons.chat_bubble_outline_rounded, teks: '${t.jumlahBalasan} balasan', warna: t.dijawabGuru ? Warna.ok : Warna.redup),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
