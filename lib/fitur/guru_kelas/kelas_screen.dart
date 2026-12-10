@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/animasi.dart';
 import '../../core/api_client.dart';
 import '../../core/rute.dart';
 import '../../core/sesi.dart';
@@ -82,17 +83,17 @@ class _KelasScreenState extends State<KelasScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(_sapaan),
-          const Text('Kelas yang kamu ajar', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: Colors.white70)),
-        ]),
-        actions: [
-          IconButton(
-            tooltip: 'Notifikasi',
-            icon: const Icon(Icons.notifications_outlined),
-            onPressed: () => buka(context, const NotifikasiScreen()),
-          ),
-        ],
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(_sapaan),
+            const Text(
+              'Kelas yang kamu ajar',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: Colors.white70),
+            ),
+          ],
+        ),
+        actions: [IconButton(tooltip: 'Notifikasi', icon: const Icon(Icons.notifications_outlined), onPressed: () => buka(context, const NotifikasiScreen()))],
       ),
       body: _isi(),
     );
@@ -102,25 +103,32 @@ class _KelasScreenState extends State<KelasScreen> {
     if (_memuat && _kelas == null) return const Memuat();
     if (_galat != null && _kelas == null) return Gagal(pesan: _galat!, cobaLagi: _muat);
     final kelas = _kelas ?? const <KelasGuru>[];
-    return Column(children: [
-      if (_offlineSejak != null) PitaOffline(waktu: _offlineSejak!),
-      Expanded(
-        child: RefreshIndicator(
-          onRefresh: _muat,
-          child: kelas.isEmpty
-              ? ListView(children: const [
-                  SizedBox(height: 80),
-                  Kosong(ikon: Icons.groups_outlined, teks: 'Belum ada kelas.\nBuat kelas lewat web MIKRONET dulu.'),
-                ])
-              : ListView.separated(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: kelas.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (_, i) => _KartuKelas(kelas: kelas[i]),
-                ),
+    return Column(
+      children: [
+        if (_offlineSejak != null) PitaOffline(waktu: _offlineSejak!),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: _muat,
+            child: kelas.isEmpty
+                ? ListView(
+                    children: const [
+                      SizedBox(height: 80),
+                      Kosong(ikon: Icons.groups_outlined, teks: 'Belum ada kelas.\nBuat kelas lewat web MIKRONET dulu.'),
+                    ],
+                  )
+                : ListView.separated(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: kelas.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    itemBuilder: (_, i) => Muncul(
+                      urutan: i,
+                      child: TekanMengecil(child: _KartuKelas(kelas: kelas[i])),
+                    ),
+                  ),
+          ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }
 
@@ -142,49 +150,60 @@ class _KartuKelas extends StatelessWidget {
         onTap: () => buka(context, RekapScreen(kelas: kelas)),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
-          child: Row(children: [
-            CircleAvatar(
-              radius: 24,
-              backgroundColor: Warna.permukaan2,
-              child: const Icon(Icons.groups_rounded, color: Warna.primer),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [
-                  Flexible(
-                    child: Text(kelas.nama, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Warna.tinta)),
-                  ),
-                  if (!kelas.aktif) ...[
-                    const SizedBox(width: 6),
-                    const Text('(nonaktif)', style: TextStyle(fontSize: 12, color: Warna.redup)),
-                  ],
-                ]),
-                const SizedBox(height: 4),
-                Text('${kelas.jumlahSiswa} siswa', style: const TextStyle(color: Warna.redup)),
-                if (kelas.guru != null && kelas.guru!.isNotEmpty)
-                  Text('Guru: ${kelas.guru}', style: const TextStyle(fontSize: 12, color: Warna.redup)),
-                if (kelas.kode != null && kelas.kode!.isNotEmpty) ...[
-                  const SizedBox(height: 6),
-                  InkWell(
-                    borderRadius: BorderRadius.circular(8),
-                    onTap: () => _salinKode(context),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(color: Warna.permukaan2, borderRadius: BorderRadius.circular(8)),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Text('Kode: ${kelas.kode}',
-                            style: const TextStyle(fontFamily: 'monospace', fontWeight: FontWeight.w700, color: Warna.primer)),
-                        const SizedBox(width: 6),
-                        const Icon(Icons.copy_rounded, size: 14, color: Warna.primer),
-                      ]),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: Warna.permukaan2,
+                child: const Icon(Icons.groups_rounded, color: Warna.primer),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            kelas.nama,
+                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Warna.tinta),
+                          ),
+                        ),
+                        if (!kelas.aktif) ...[const SizedBox(width: 6), const Text('(nonaktif)', style: TextStyle(fontSize: 12, color: Warna.redup))],
+                      ],
                     ),
-                  ),
-                ],
-              ]),
-            ),
-            const Icon(Icons.chevron_right_rounded, color: Warna.redup),
-          ]),
+                    const SizedBox(height: 4),
+                    Text('${kelas.jumlahSiswa} siswa', style: const TextStyle(color: Warna.redup)),
+                    if (kelas.guru != null && kelas.guru!.isNotEmpty) Text('Guru: ${kelas.guru}', style: const TextStyle(fontSize: 12, color: Warna.redup)),
+                    if (kelas.kode != null && kelas.kode!.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      InkWell(
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: () => _salinKode(context),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(color: Warna.permukaan2, borderRadius: BorderRadius.circular(8)),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'Kode: ${kelas.kode}',
+                                style: const TextStyle(fontFamily: 'monospace', fontWeight: FontWeight.w700, color: Warna.primer),
+                              ),
+                              const SizedBox(width: 6),
+                              const Icon(Icons.copy_rounded, size: 14, color: Warna.primer),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: Warna.redup),
+            ],
+          ),
         ),
       ),
     );
