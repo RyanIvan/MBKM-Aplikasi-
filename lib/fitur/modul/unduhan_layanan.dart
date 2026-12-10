@@ -31,15 +31,15 @@ class BerkasUnduhan {
   });
 
   factory BerkasUnduhan.dariBaris(Map<String, Object?> r) => BerkasUnduhan(
-        id: r['id'] as int,
-        modulId: r['modul_id'] as int,
-        modulNomor: r['modul_nomor'] as int,
-        jenis: r['jenis'] as String,
-        judul: r['judul'] as String,
-        jalur: r['jalur'] as String,
-        ukuran: r['ukuran'] as int,
-        diunduh: DateTime.fromMillisecondsSinceEpoch(r['diunduh'] as int),
-      );
+    id: r['id'] as int,
+    modulId: r['modul_id'] as int,
+    modulNomor: r['modul_nomor'] as int,
+    jenis: r['jenis'] as String,
+    judul: r['judul'] as String,
+    jalur: r['jalur'] as String,
+    ukuran: r['ukuran'] as int,
+    diunduh: DateTime.fromMillisecondsSinceEpoch(r['diunduh'] as int),
+  );
 
   /// "Slide materi" / "Bahan bacaan".
   String get namaJenis => UnduhanLayanan.namaJenis(jenis);
@@ -74,14 +74,7 @@ class UnduhanLayanan {
     await folder.create(recursive: true);
     final berkas = File(p.join(folder.path, _namaBerkas(modul, jenis)));
     await berkas.writeAsBytes(isi, flush: true);
-    await DbLokal.i.simpanUnduhan(
-      modulId: modul.id,
-      modulNomor: modul.nomor,
-      jenis: jenis,
-      judul: modul.judul,
-      jalur: berkas.path,
-      ukuran: isi.length,
-    );
+    await DbLokal.i.simpanUnduhan(modulId: modul.id, modulNomor: modul.nomor, jenis: jenis, judul: modul.judul, jalur: berkas.path, ukuran: isi.length);
     perubahan.value++;
     return berkas.path;
   }
@@ -110,8 +103,7 @@ class UnduhanLayanan {
     return berkas.path;
   }
 
-  Future<List<BerkasUnduhan>> daftar() async =>
-      (await DbLokal.i.daftarUnduhan()).map(BerkasUnduhan.dariBaris).toList();
+  Future<List<BerkasUnduhan>> daftar() async => (await DbLokal.i.daftarUnduhan()).map(BerkasUnduhan.dariBaris).toList();
 
   /// Hapus berkas PDF dan barisnya di database.
   Future<void> hapus(int id) async {

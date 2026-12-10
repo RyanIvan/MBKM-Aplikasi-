@@ -86,15 +86,15 @@ class _UnduhanScreenState extends State<UnduhanScreen> {
     }
   }
 
-  String _tanggal(DateTime t) =>
-      '${t.day}/${t.month}/${t.year} ${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+  String _tanggal(DateTime t) => '${t.day}/${t.month}/${t.year} ${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Unduhan'), actions: [
-        IconButton(tooltip: 'Segarkan', onPressed: _muat, icon: const Icon(Icons.refresh_rounded)),
-      ]),
+      appBar: AppBar(
+        title: const Text('Unduhan'),
+        actions: [IconButton(tooltip: 'Segarkan', onPressed: _muat, icon: const Icon(Icons.refresh_rounded))],
+      ),
       body: _badan(),
     );
   }
@@ -106,13 +106,16 @@ class _UnduhanScreenState extends State<UnduhanScreen> {
     if (d.isEmpty) {
       return RefreshIndicator(
         onRefresh: _muat,
-        child: ListView(physics: const AlwaysScrollableScrollPhysics(), children: const [
-          SizedBox(height: 80),
-          Kosong(
-            ikon: Icons.download_for_offline_outlined,
-            teks: 'Belum ada PDF yang diunduh.\nBuka modul, pilih langkah Materi, lalu ketuk "Unduh offline".',
-          ),
-        ]),
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          children: const [
+            SizedBox(height: 80),
+            Kosong(
+              ikon: Icons.download_for_offline_outlined,
+              teks: 'Belum ada PDF yang diunduh.\nBuka modul, pilih langkah Materi, lalu ketuk "Unduh offline".',
+            ),
+          ],
+        ),
       );
     }
     final total = d.fold<int>(0, (a, b) => a + b.ukuran);
@@ -126,14 +129,18 @@ class _UnduhanScreenState extends State<UnduhanScreen> {
             color: Warna.permukaan2,
             child: Padding(
               padding: const EdgeInsets.all(14),
-              child: Row(children: [
-                const Icon(Icons.sd_storage_rounded, color: Warna.primer),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text('${d.length} berkas · ${UnduhanLayanan.ukuranTeks(total)} dipakai',
-                      style: const TextStyle(fontWeight: FontWeight.w600, color: Warna.tinta)),
-                ),
-              ]),
+              child: Row(
+                children: [
+                  const Icon(Icons.sd_storage_rounded, color: Warna.primer),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      '${d.length} berkas · ${UnduhanLayanan.ukuranTeks(total)} dipakai',
+                      style: const TextStyle(fontWeight: FontWeight.w600, color: Warna.tinta),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 6),
@@ -165,8 +172,7 @@ class _UnduhanScreenState extends State<UnduhanScreen> {
                       child: Icon(b.jenis == 'bacaan' ? Icons.menu_book_rounded : Icons.slideshow_rounded, color: Warna.primer),
                     ),
                     title: Text('Modul ${b.modulNomor} · ${b.namaJenis}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
-                    subtitle: Text('${b.judul}\n${UnduhanLayanan.ukuranTeks(b.ukuran)} · ${_tanggal(b.diunduh)}',
-                        style: const TextStyle(fontSize: 12)),
+                    subtitle: Text('${b.judul}\n${UnduhanLayanan.ukuranTeks(b.ukuran)} · ${_tanggal(b.diunduh)}', style: const TextStyle(fontSize: 12)),
                     isThreeLine: true,
                     trailing: IconButton(
                       tooltip: 'Hapus',

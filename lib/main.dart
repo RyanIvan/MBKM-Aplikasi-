@@ -10,6 +10,7 @@ import 'core/tema.dart';
 import 'fitur/unggah/antrian_unggah.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/pembuka_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -84,7 +85,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       debugShowCheckedModeBanner: false,
       title: 'MIKRONET',
       theme: temaMikronet(),
-      home: Sesi.i.masuk ? const DashboardScreen() : const LoginScreen(),
+      home: PembukaScreen(tujuan: Sesi.i.masuk ? const DashboardScreen() : const LoginScreen()),
     );
   }
 }
