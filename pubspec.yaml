@@ -41,6 +41,8 @@ dependencies:
   path: ^1.9.1
   image_picker: ^1.2.4
   pdfrx: ^3.6.0
+  workmanager: ^0.10.10
+  flutter_local_notifications: ^23.0.4
 
 dev_dependencies:
   flutter_test:
