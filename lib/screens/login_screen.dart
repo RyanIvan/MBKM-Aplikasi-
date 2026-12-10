@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/api_client.dart';
 import '../core/konfig.dart';
+import '../core/notif.dart';
 import '../core/sesi.dart';
 import '../core/tema.dart';
 import '../core/ui.dart';
@@ -51,6 +52,9 @@ class _LoginScreenState extends State<LoginScreen> {
         final saya = await Api.i.get('/saya');
         await Sesi.i.perbaruiPengguna(Pengguna.dariJson(Map<String, dynamic>.from(saya['data'] as Map)));
       } catch (_) {}
+      await Notif.mintaIzin();
+      await Notif.mulaiLatar();
+      await Notif.cekSekarang();
       if (!mounted) return;
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const DashboardScreen()));
     } on ApiException catch (e) {

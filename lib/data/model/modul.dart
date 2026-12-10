@@ -7,15 +7,14 @@ class Langkah {
 
   const Langkah({required this.kunci, required this.judul, required this.keterangan, required this.status});
 
-  factory Langkah.dariJson(Map<String, dynamic> j) => Langkah(
-        kunci: j['kunci'] as String,
-        judul: j['judul'] as String,
-        keterangan: (j['keterangan'] ?? '') as String,
-        status: j['status'] as String,
-      );
+  factory Langkah.dariJson(Map<String, dynamic> j) =>
+      Langkah(kunci: j['kunci'] as String, judul: j['judul'] as String, keterangan: (j['keterangan'] ?? '') as String, status: j['status'] as String);
 
-  /// Langkah yang bisa dibuka dari aplikasi (simulasi, LKPD, refleksi hanya di web).
+  /// Langkah yang tampilannya dibuat khusus di aplikasi (materi, praktikum, pengumpulan).
   bool get adaDiAplikasi => kunci == 'materi' || kunci == 'praktikum' || kunci == 'lkpd';
+
+  /// Langkah lain (simulasi, LKPD, refleksi) dibuka sebagai halaman web di dalam aplikasi.
+  bool get lewatWeb => !adaDiAplikasi;
 }
 
 /// GET /modul (ringkas) dan GET /modul/{id} (detail: tujuan, langkah, materi_url, bacaan_url).
@@ -51,17 +50,17 @@ class Modul {
   bool get terbit => status == 'terbit';
 
   factory Modul.dariJson(Map<String, dynamic> j) => Modul(
-        id: j['id'] as int,
-        nomor: j['nomor'] as int,
-        judul: j['judul'] as String,
-        ringkasan: j['ringkasan'] as String?,
-        tanggal: j['tanggal'] as String?,
-        status: j['status'] as String,
-        ikon: j['ikon'] as String?,
-        persen: j['persen'] as int?,
-        tujuan: ((j['tujuan'] ?? const []) as List).map((e) => e.toString()).toList(),
-        langkah: ((j['langkah'] ?? const []) as List).map((e) => Langkah.dariJson(Map<String, dynamic>.from(e as Map))).toList(),
-        materiUrl: j['materi_url'] as String?,
-        bacaanUrl: j['bacaan_url'] as String?,
-      );
+    id: j['id'] as int,
+    nomor: j['nomor'] as int,
+    judul: j['judul'] as String,
+    ringkasan: j['ringkasan'] as String?,
+    tanggal: j['tanggal'] as String?,
+    status: j['status'] as String,
+    ikon: j['ikon'] as String?,
+    persen: j['persen'] as int?,
+    tujuan: ((j['tujuan'] ?? const []) as List).map((e) => e.toString()).toList(),
+    langkah: ((j['langkah'] ?? const []) as List).map((e) => Langkah.dariJson(Map<String, dynamic>.from(e as Map))).toList(),
+    materiUrl: j['materi_url'] as String?,
+    bacaanUrl: j['bacaan_url'] as String?,
+  );
 }

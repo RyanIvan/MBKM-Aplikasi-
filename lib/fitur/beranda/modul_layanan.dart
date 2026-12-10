@@ -16,17 +16,10 @@ class HasilModul<T> {
 class ModulLayanan {
   const ModulLayanan();
 
-  Future<HasilModul<List<Modul>>> daftar() => _ambil(
-        '/modul',
-        'modul_daftar',
-        (d) => (d as List).map((e) => Modul.dariJson(Map<String, dynamic>.from(e as Map))).toList(),
-      );
+  Future<HasilModul<List<Modul>>> daftar() =>
+      _ambil('/modul', 'modul_daftar', (d) => (d as List).map((e) => Modul.dariJson(Map<String, dynamic>.from(e as Map))).toList());
 
-  Future<HasilModul<Modul>> detail(int id) => _ambil(
-        '/modul/$id',
-        'modul_$id',
-        (d) => Modul.dariJson(Map<String, dynamic>.from(d as Map)),
-      );
+  Future<HasilModul<Modul>> detail(int id) => _ambil('/modul/$id', 'modul_$id', (d) => Modul.dariJson(Map<String, dynamic>.from(d as Map)));
 
   // online -> simpan cache, offline -> pakai cache kalau ada
   Future<HasilModul<T>> _ambil<T>(String jalur, String kunci, T Function(Object? d) ubah) async {
