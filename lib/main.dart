@@ -11,6 +11,7 @@ import 'fitur/unggah/antrian_unggah.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/pembuka_screen.dart';
+import 'fitur/web/halaman_web_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -37,6 +38,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     Api.i.saatTidakSah = () async {
       await Notif.hentikanLatar();
       await Sesi.i.hapus();
+      await HalamanWebScreen.lupakanSesi(); // sesi web di WebView ikut dihapus
       navigatorKey.currentState?.pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const LoginScreen()), (_) => false);
     };
     Notif.saatDiketuk = bukaTautan;
