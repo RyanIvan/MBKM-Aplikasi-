@@ -76,7 +76,6 @@ class _ModulDetailScreenState extends State<ModulDetailScreen> {
           isScrollControlled: true,
           builder: (_) => _PilihanMateri(modul: m),
         );
-        return;
       case 'simulasi' || 'lembar' || 'refleksi':
         await buka(context, HalamanWebScreen(judul: '${l.judul} · Modul ${m.nomor}', alamat: '/modul/${m.id}/${l.kunci}'));
       case 'praktikum':
@@ -407,7 +406,7 @@ class _PilihanMateriState extends State<_PilihanMateri> {
       setState(() => _proses = null);
       buka(
         context,
-        PdfScreen(judul: 'Modul ${widget.modul.nomor} · ${UnduhanLayanan.namaJenis(jenis)}', jalurBerkas: jalur),
+        PdfScreen(judul: 'Modul ${widget.modul.nomor} · ${UnduhanLayanan.namaJenis(jenis)}', jalurBerkas: jalur, modulId: widget.modul.id, jenis: jenis),
       );
     } catch (e) {
       if (!mounted) return;

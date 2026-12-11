@@ -58,7 +58,7 @@ class _UnduhanScreenState extends State<UnduhanScreen> {
       return;
     }
     if (!mounted) return;
-    buka(context, PdfScreen(judul: 'Modul ${b.modulNomor} · ${b.namaJenis}', jalurBerkas: b.jalur));
+    buka(context, PdfScreen(judul: 'Modul ${b.modulNomor} · ${b.namaJenis}', jalurBerkas: b.jalur, modulId: b.modulId, jenis: b.jenis));
   }
 
   Future<bool> _yakinHapus(BerkasUnduhan b) async {
