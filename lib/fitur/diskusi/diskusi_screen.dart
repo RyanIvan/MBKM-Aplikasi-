@@ -45,10 +45,16 @@ class _DiskusiScreenState extends State<DiskusiScreen> {
   void initState() {
     super.initState();
     _muat();
+    diskusiBerubah.addListener(_segarDiam);
+  }
+
+  void _segarDiam() {
+    if (mounted) _muat(diam: true);
   }
 
   @override
   void dispose() {
+    diskusiBerubah.removeListener(_segarDiam);
     _tunda?.cancel();
     _cari.dispose();
     super.dispose();

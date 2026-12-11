@@ -6,6 +6,7 @@ import 'package:workmanager/workmanager.dart';
 import '../data/model/diskusi.dart';
 import '../fitur/unggah/antrian_unggah.dart';
 import 'api_client.dart';
+import 'rute.dart';
 import 'sesi.dart';
 
 /// Notifikasi HP tanpa Firebase: aplikasi menanyakan GET /api/v1/notifikasi?sejak=(id terakhir)
@@ -91,6 +92,7 @@ class Notif {
       return 0;
     }
     await pref.setInt(_kunciTerakhir, daftar.map((n) => n.id).reduce((a, b) => a > b ? a : b));
+    diskusiBerubah.value++;
     // Pertama kali login: jangan banjiri HP dengan notifikasi lama, cukup catat id terakhirnya.
     if (terakhir == null) return 0;
     var tampil = 0;
