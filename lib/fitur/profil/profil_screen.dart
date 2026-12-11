@@ -11,8 +11,9 @@ import '../../data/db_lokal.dart';
 import '../../data/model/pengguna.dart';
 import '../../screens/login_screen.dart';
 import '../unggah/antrian_unggah.dart';
+import '../web/halaman_web_screen.dart';
 
-/// Tab "Profil": data akun, info aplikasi, antrian foto offline, dan tombol keluar.
+/// Tab "Profil": data akun, info aplikasi, antrian berkas offline, dan tombol keluar.
 class ProfilScreen extends StatefulWidget {
   const ProfilScreen({super.key});
 
@@ -56,7 +57,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
     }
   }
 
-  // Mengirim semua foto di antrian sekarang juga.
+  // Mengirim semua berkas di antrian sekarang juga.
   Future<void> _kirimAntrian() async {
     setState(() => _mengirimAntrian = true);
     AntrianUnggah.pesanGagal.value = null;
@@ -68,9 +69,9 @@ class _ProfilScreenState extends State<ProfilScreen> {
     if (gagal != null) {
       pesan(context, 'Ditolak server: $gagal', galat: true);
     } else if (sisa > 0) {
-      pesan(context, n > 0 ? '$n foto terkirim, $sisa masih menunggu sinyal.' : 'Belum bisa terkirim. Cek sinyal internetmu.', galat: n == 0);
+      pesan(context, n > 0 ? '$n berkas terkirim, $sisa masih menunggu sinyal.' : 'Belum bisa terkirim. Cek sinyal internetmu.', galat: n == 0);
     } else {
-      pesan(context, n > 0 ? '$n foto terkirim' : 'Antrian sudah kosong');
+      pesan(context, n > 0 ? '$n berkas terkirim' : 'Antrian sudah kosong');
     }
   }
 
@@ -92,7 +93,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
 
   // Menghapus cache modul/diskusi yang disimpan untuk mode offline.
   Future<void> _hapusOffline() async {
-    if (!await _yakin('Hapus data offline?', 'Data modul, diskusi, dan draf isian yang tersimpan di HP akan dihapus. PDF unduhan dan foto antrian tidak ikut terhapus.', 'Hapus')) return;
+    if (!await _yakin('Hapus data offline?', 'Data modul, diskusi, dan draf isian yang tersimpan di HP akan dihapus. PDF unduhan dan berkas antrian tidak ikut terhapus.', 'Hapus')) return;
     await DbLokal.i.bersihkanCache();
     if (mounted) pesan(context, 'Data offline sudah dihapus');
   }
@@ -101,7 +102,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
   Future<void> _keluar() async {
     final antri = AntrianUnggah.jumlah.value;
     final isi = antri > 0
-        ? 'Masih ada $antri foto yang belum terkirim dan akan dihapus dari HP ini. Tetap keluar?'
+        ? 'Masih ada $antri berkas yang belum terkirim dan akan dihapus dari HP ini. Tetap keluar?'
         : 'Kamu perlu masuk lagi untuk memakai aplikasi.';
     if (!await _yakin('Keluar dari akun?', isi, 'Keluar')) return;
 
@@ -111,8 +112,9 @@ class _ProfilScreenState extends State<ProfilScreen> {
     try {
       await Notif.hentikanLatar();
     } catch (_) {}
-    await AntrianUnggah.kosongkan(); // biar foto tidak terkirim atas nama akun lain
+    await AntrianUnggah.kosongkan(); // biar berkas tidak terkirim atas nama akun lain
     await Sesi.i.hapus();
+    await HalamanWebScreen.lupakanSesi(); // sesi web di WebView ikut dihapus
     navigatorKey.currentState!.pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const LoginScreen()), (_) => false);
   }
 
@@ -143,9 +145,9 @@ class _ProfilScreenState extends State<ProfilScreen> {
                   ]),
                   _bagian('Aplikasi', [
                     _baris(Icons.dns_outlined, 'Alamat server', _server),
-                    _baris(Icons.info_outline_rounded, 'Versi aplikasi', '1.0.0'),
+                    _baris(Icons.info_outline_rounded, 'Versi aplikasi', Konfig.versi),
                   ]),
-                  _bagian('Foto offline', [_kartuAntrian()]),
+                  _bagian('Berkas offline', [_kartuAntrian()]),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -226,7 +228,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
         subtitle: Text(nilai.isEmpty ? '-' : nilai, style: const TextStyle(fontSize: 15, color: Warna.tinta, fontWeight: FontWeight.w600)),
       );
 
-  // Jumlah foto yang masih antre beserta tombol kirim sekarang.
+  // Jumlah berkas yang masih antre beserta tombol kirim sekarang.
   Widget _kartuAntrian() {
     return ValueListenableBuilder<int>(
       valueListenable: AntrianUnggah.jumlah,
@@ -237,8 +239,8 @@ class _ProfilScreenState extends State<ProfilScreen> {
             label: Text('$n'),
             child: const Icon(Icons.cloud_upload_outlined, color: Warna.primer),
           ),
-          title: Text(n == 0 ? 'Semua foto sudah terkirim' : '$n foto menunggu sinyal'),
-          subtitle: const Text('Foto pengumpulan yang gagal terkirim dikirim ulang otomatis.', style: TextStyle(fontSize: 12)),
+          title: Text(n == 0 ? 'Semua berkas sudah terkirim' : '$n berkas menunggu sinyal'),
+          subtitle: const Text('Berkas pengumpulan yang gagal terkirim dikirim ulang otomatis.', style: TextStyle(fontSize: 12)),
           trailing: n == 0
               ? null
               : _mengirimAntrian

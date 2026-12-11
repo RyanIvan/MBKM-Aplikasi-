@@ -4,6 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// misalnya ke laptop waktu demo (http://192.168.x.x:8091) atau emulator (http://10.0.2.2:8091).
 class Konfig {
   static const urlBawaan = 'https://mbkm-mikronet.id';
+
+  /// Versi yang tampil di Profil. Samakan dengan `version:` di pubspec.yaml setiap rilis.
+  static const versi = '1.0.1';
   static const _kunci = 'server_url';
 
   static Future<String> url() async {

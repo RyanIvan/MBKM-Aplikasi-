@@ -141,7 +141,7 @@ class _PengumpulanScreenState extends State<PengumpulanScreen> {
           const Text('Setelah dikirim, isian dan foto tidak bisa diubah lagi.'),
           if (antri > 0) ...[
             const SizedBox(height: 10),
-            Text('Masih ada $antri foto yang menunggu sinyal dan belum ikut terkirim.', style: const TextStyle(color: Warna.bahaya)),
+            Text('Masih ada $antri berkas yang menunggu sinyal dan belum ikut terkirim.', style: const TextStyle(color: Warna.bahaya)),
           ],
         ]),
         actions: [
