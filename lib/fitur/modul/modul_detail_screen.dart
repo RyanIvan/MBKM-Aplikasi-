@@ -10,6 +10,7 @@ import '../beranda/sampul_modul.dart';
 import '../diskusi/diskusi_screen.dart';
 import '../pengumpulan/pengumpulan_screen.dart';
 import '../praktikum/praktikum_screen.dart';
+import '../web/halaman_web_screen.dart';
 import 'pdf_screen.dart';
 import 'unduhan_layanan.dart';
 
@@ -56,9 +57,9 @@ class _ModulDetailScreenState extends State<ModulDetailScreen> {
     }
   }
 
-  /// Ketuk langkah: materi/praktikum/lkpd dibuka di aplikasi, sisanya cuma di web.
+  /// Ketuk langkah: materi/praktikum/pengumpulan punya tampilan sendiri,
+  /// simulasi/LKPD/refleksi dibuka sebagai halaman web (sudah login) di dalam aplikasi.
   Future<void> _ketukLangkah(Modul m, Langkah l) async {
-    if (!l.adaDiAplikasi) return;
     if (l.status == 'terkunci') {
       pesan(context, 'Selesaikan langkah sebelumnya dulu.');
       return;
@@ -76,6 +77,8 @@ class _ModulDetailScreenState extends State<ModulDetailScreen> {
           builder: (_) => _PilihanMateri(modul: m),
         );
         return;
+      case 'simulasi' || 'lembar' || 'refleksi':
+        await buka(context, HalamanWebScreen(judul: '${l.judul} · Modul ${m.nomor}', alamat: '/modul/${m.id}/${l.kunci}'));
       case 'praktikum':
         await buka(context, PraktikumScreen(modulId: m.id, judulModul: m.judul));
       case 'lkpd':
