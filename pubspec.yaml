@@ -43,6 +43,7 @@ dependencies:
   pdfrx: ^3.6.0
   workmanager: ^0.10.10
   flutter_local_notifications: ^23.0.4
+  file_picker: ^13.6.1
 
 dev_dependencies:
   flutter_test:
