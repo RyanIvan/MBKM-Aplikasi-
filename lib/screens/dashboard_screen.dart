@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../core/animasi.dart';
 import '../core/sesi.dart';
-import '../core/tema.dart';
 import '../fitur/alat/alat_screen.dart';
 import '../fitur/bank_soal/bank_soal_screen.dart';
 import '../fitur/beranda/beranda_screen.dart';
@@ -27,8 +27,23 @@ class _Tab {
   const _Tab(this.label, this.ikon, this.ikonAktif, this.halaman);
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProviderStateMixin {
   int _currentIndex = 0;
+  // animasi tiap pindah tab: isi tab baru cukup memudar masuk
+  late final _ganti = AnimationController(vsync: this, duration: const Duration(milliseconds: 260), value: 1);
+  late final _halus = CurvedAnimation(parent: _ganti, curve: Curves.easeOut);
+
+  @override
+  void dispose() {
+    _ganti.dispose();
+    super.dispose();
+  }
+
+  void _pilihTab(int index) {
+    if (index == _currentIndex) return;
+    setState(() => _currentIndex = index);
+    _ganti.forward(from: 0);
+  }
 
   List<_Tab> get _tabs => Sesi.i.guru
       ? const [
@@ -50,16 +65,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     final tabs = _tabs;
     return Scaffold(
-      // IndexedStack biar posisi gulir tiap tab tidak hilang waktu pindah tab
-      body: IndexedStack(index: _currentIndex, children: [for (final t in tabs) t.halaman]),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: (index) => setState(() => _currentIndex = index),
-        destinations: [
-          for (final t in tabs)
-            NavigationDestination(icon: Icon(t.ikon), selectedIcon: Icon(t.ikonAktif, color: Warna.primer), label: t.label),
-        ],
+      // IndexedStack biar posisi gulir tiap tab tidak hilang waktu pindah tab.
+      // Isi tab baru cukup memudar masuk.
+      body: FadeTransition(
+        opacity: _halus,
+        child: IndexedStack(index: _currentIndex, children: [for (final t in tabs) t.halaman]),
       ),
+      bottomNavigationBar: NavBawah(indeks: _currentIndex, tab: [for (final t in tabs) (t.label, t.ikon, t.ikonAktif)], pilih: _pilihTab),
     );
   }
 }

@@ -1,6 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Alamat server web MIKRO-NET. Bisa diganti dari tombol "Server" di halaman masuk,
+/// Alamat server web MIKRO-NET. Bisa diganti dengan menekan lama logo di halaman masuk,
 /// misalnya ke laptop waktu demo (http://192.168.x.x:8091) atau emulator (http://10.0.2.2:8091).
 class Konfig {
   static const urlBawaan = 'https://mbkm-mikronet.id';

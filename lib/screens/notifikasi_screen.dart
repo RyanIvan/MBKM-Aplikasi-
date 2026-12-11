@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/animasi.dart';
 import '../core/api_client.dart';
 import '../core/rute.dart';
 import '../core/tema.dart';
@@ -23,12 +24,12 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
   }
 
   IconData _ikon(String jenis) => switch (jenis) {
-        'balasan' => Icons.forum_rounded,
-        'modul' => Icons.menu_book_rounded,
-        'tugas' => Icons.assignment_rounded,
-        'nilai' => Icons.grade_rounded,
-        _ => Icons.notifications_rounded,
-      };
+    'balasan' => Icons.forum_rounded,
+    'modul' => Icons.menu_book_rounded,
+    'tugas' => Icons.assignment_rounded,
+    'nilai' => Icons.grade_rounded,
+    _ => Icons.notifications_rounded,
+  };
 
   Future<void> _ketuk(Notifikasi n) async {
     if (!n.dibaca) {
@@ -52,9 +53,10 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Notifikasi'), actions: [
-        IconButton(tooltip: 'Tandai semua dibaca', onPressed: _bacaSemua, icon: const Icon(Icons.done_all_rounded)),
-      ]),
+      appBar: AppBar(
+        title: const Text('Notifikasi'),
+        actions: [IconButton(tooltip: 'Tandai semua dibaca', onPressed: _bacaSemua, icon: const Icon(Icons.done_all_rounded))],
+      ),
       body: FutureBuilder<List<Notifikasi>>(
         future: _muat,
         builder: (context, s) {
@@ -69,13 +71,17 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
               separatorBuilder: (_, _) => const Divider(height: 1),
               itemBuilder: (_, i) {
                 final n = daftar[i];
-                return ListTile(
-                  tileColor: n.dibaca ? null : Warna.permukaan2,
-                  leading: CircleAvatar(backgroundColor: Warna.primer, foregroundColor: Colors.white, child: Icon(_ikon(n.jenis), size: 20)),
-                  title: Text(n.judul, style: TextStyle(fontWeight: n.dibaca ? FontWeight.w500 : FontWeight.w700)),
-                  subtitle: Text('${n.isi}\n${tanggalPendek(n.dibuatPada)}', maxLines: 3, overflow: TextOverflow.ellipsis),
-                  isThreeLine: true,
-                  onTap: () => _ketuk(n),
+                return Muncul(
+                  urutan: i,
+                  geser: 16,
+                  child: ListTile(
+                    tileColor: n.dibaca ? null : Warna.permukaan2,
+                    leading: CircleAvatar(backgroundColor: Warna.primer, foregroundColor: Colors.white, child: Icon(_ikon(n.jenis), size: 20)),
+                    title: Text(n.judul, style: TextStyle(fontWeight: n.dibaca ? FontWeight.w500 : FontWeight.w700)),
+                    subtitle: Text('${n.isi}\n${tanggalPendek(n.dibuatPada)}', maxLines: 3, overflow: TextOverflow.ellipsis),
+                    isThreeLine: true,
+                    onTap: () => _ketuk(n),
+                  ),
                 );
               },
             ),

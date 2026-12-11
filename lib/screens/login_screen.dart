@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/animasi.dart';
 import '../core/api_client.dart';
 import '../core/konfig.dart';
 import '../core/notif.dart';
@@ -19,6 +20,19 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   bool _isPasswordObscured = true;
   bool _loading = false;
+  String? _serverLain; // terisi kalau app tidak memakai server sekolah (mode uji/demo)
+
+  @override
+  void initState() {
+    super.initState();
+    _cekServer();
+  }
+
+  Future<void> _cekServer() async {
+    final u = await Konfig.url();
+    if (mounted) setState(() => _serverLain = u == Konfig.urlBawaan ? null : u);
+  }
+
   String? _errorEmail;
   String? _errorPassword;
 
@@ -72,7 +86,8 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  // alamat server bisa diganti, buat demo pakai laptop (php -S) atau emulator (10.0.2.2)
+  // alamat server bisa diganti, buat demo pakai laptop (php -S) atau emulator (10.0.2.2).
+  // Sengaja disembunyikan dari siswa: dibuka dengan menekan lama logo di atas.
   Future<void> _aturServer() async {
     final c = TextEditingController(text: await Konfig.url());
     if (!mounted) return;
@@ -80,11 +95,19 @@ class _LoginScreenState extends State<LoginScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Alamat server'),
-        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          TextField(controller: c, keyboardType: TextInputType.url, decoration: const InputDecoration(hintText: Konfig.urlBawaan)),
-          const SizedBox(height: 8),
-          const Text('Kosongkan untuk kembali ke server sekolah.', style: TextStyle(fontSize: 12, color: Colors.grey)),
-        ]),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: c,
+              keyboardType: TextInputType.url,
+              decoration: const InputDecoration(hintText: Konfig.urlBawaan),
+            ),
+            const SizedBox(height: 8),
+            const Text('Kosongkan untuk kembali ke server sekolah.', style: TextStyle(fontSize: 12, color: Colors.grey)),
+          ],
+        ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
           FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: const Text('Simpan')),
@@ -94,6 +117,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (hasil != null) {
       await Konfig.simpanUrl(hasil);
       final url = await Konfig.url();
+      await _cekServer();
       if (mounted) pesan(context, 'Server: $url');
     }
   }
@@ -108,223 +132,170 @@ class _LoginScreenState extends State<LoginScreen> {
           children: [
             // Header Biru
             Container(
-              padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
               width: double.infinity,
               decoration: const BoxDecoration(gradient: Warna.gradasiHero),
-              child: Column(
-                children: [
-                  Container(
-                    width: 64,
-                    height: 64,
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Image.asset('assets/logo.png'),
+              child: CustomPaint(
+                painter: LatarJaringan(),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 30, 20, 34),
+                  child: Column(
+                    children: [
+                      Muncul(
+                        geser: -16,
+                        child: GestureDetector(onLongPress: _aturServer, child: const LambangBulat(ukuran: 84)),
+                      ),
+                      const SizedBox(height: 14),
+                      const Text(
+                        'MIKRONET',
+                        style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold, letterSpacing: 1.2),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text('MBKM SMKN 1 Sawit', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                    ],
                   ),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'MIKRONET',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'MBKM SMKN 1 Sawit',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
 
             // Form Putih
             Expanded(
-              child: Container(
-                width: double.infinity,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(28),
-                    topRight: Radius.circular(28),
+              child: Muncul(
+                geser: 60,
+                child: Container(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(topLeft: Radius.circular(28), topRight: Radius.circular(28)),
                   ),
-                ),
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(24.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Selamat datang',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Warna.tinta,
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(24.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Selamat datang',
+                          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Warna.tinta),
                         ),
-                      ),
-                      const SizedBox(height: 6),
-                      const Text(
-                        'Masuk pakai akun web MIKRONET kamu untuk\nbelajar dan mengumpulkan tugas praktikum.',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey,
-                          height: 1.4,
+                        const SizedBox(height: 6),
+                        const Text(
+                          'Masuk pakai akun web MIKRONET kamu untuk\nbelajar dan mengumpulkan tugas praktikum.',
+                          style: TextStyle(fontSize: 13, color: Colors.grey, height: 1.4),
                         ),
-                      ),
-                      const SizedBox(height: 24),
+                        const SizedBox(height: 24),
 
-                      // Email
-                      _buildInputLabel('Email'),
-                      const SizedBox(height: 6),
-                      TextField(
-                        key: const Key('email'),
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        decoration: _buildInputDecoration(
-                          hintText: 'nama@sekolah.sch.id',
-                          prefixIcon: Icons.mail_outline_rounded,
-                          errorText: _errorEmail,
+                        // Email
+                        _buildInputLabel('Email'),
+                        const SizedBox(height: 6),
+                        TextField(
+                          key: const Key('email'),
+                          controller: _emailController,
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.next,
+                          decoration: _buildInputDecoration(hintText: 'nama@sekolah.sch.id', prefixIcon: Icons.mail_outline_rounded, errorText: _errorEmail),
                         ),
-                      ),
-                      const SizedBox(height: 16),
+                        const SizedBox(height: 16),
 
-                      // Password
-                      _buildInputLabel('Password'),
-                      const SizedBox(height: 6),
-                      TextField(
-                        key: const Key('password'),
-                        controller: _passwordController,
-                        obscureText: _isPasswordObscured,
-                        onSubmitted: (_) => _masuk(),
-                        decoration: _buildInputDecoration(
-                          hintText: 'Masukkan password',
-                          prefixIcon: Icons.lock_outline_rounded,
-                          errorText: _errorPassword,
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _isPasswordObscured
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
-                              color: Colors.grey,
-                              size: 20,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                _isPasswordObscured = !_isPasswordObscured;
-                              });
-                            },
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: GestureDetector(
-                          onTap: () => pesan(context, 'Minta guru atau admin mereset sandimu lewat web MIKRONET.'),
-                          child: const Text(
-                            'Lupa password?',
-                            style: TextStyle(
-                              color: Warna.primer,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 13,
+                        // Password
+                        _buildInputLabel('Password'),
+                        const SizedBox(height: 6),
+                        TextField(
+                          key: const Key('password'),
+                          controller: _passwordController,
+                          obscureText: _isPasswordObscured,
+                          onSubmitted: (_) => _masuk(),
+                          decoration: _buildInputDecoration(
+                            hintText: 'Masukkan password',
+                            prefixIcon: Icons.lock_outline_rounded,
+                            errorText: _errorPassword,
+                            suffixIcon: IconButton(
+                              icon: Icon(_isPasswordObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined, color: Colors.grey, size: 20),
+                              onPressed: () {
+                                setState(() {
+                                  _isPasswordObscured = !_isPasswordObscured;
+                                });
+                              },
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 20),
+                        const SizedBox(height: 12),
 
-                      // Tombol Masuk
-                      SizedBox(
-                        width: double.infinity,
-                        height: 48,
-                        child: ElevatedButton(
-                          key: const Key('masuk'),
-                          onPressed: _loading ? null : _masuk,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Warna.primer,
-                            elevation: 2,
-                            shadowColor: Warna.primer.withValues(alpha: 0.4),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: GestureDetector(
+                            onTap: () => pesan(context, 'Minta guru atau admin mereset sandimu lewat web MIKRONET.'),
+                            child: const Text(
+                              'Lupa password?',
+                              style: TextStyle(color: Warna.primer, fontWeight: FontWeight.w600, fontSize: 13),
                             ),
                           ),
-                          child: _loading
-                              ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
-                              : const Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      'Masuk',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
+                        ),
+                        const SizedBox(height: 20),
+
+                        // Tombol Masuk
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: ElevatedButton(
+                            key: const Key('masuk'),
+                            onPressed: _loading ? null : _masuk,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Warna.primer,
+                              elevation: 2,
+                              shadowColor: Warna.primer.withValues(alpha: 0.4),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                            child: _loading
+                                ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
+                                : const Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        'Masuk',
+                                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
                                       ),
-                                    ),
-                                    SizedBox(width: 8),
-                                    Icon(
-                                      Icons.arrow_forward_rounded,
-                                      size: 18,
-                                      color: Colors.white,
-                                    ),
-                                  ],
-                                ),
+                                      SizedBox(width: 8),
+                                      Icon(Icons.arrow_forward_rounded, size: 18, color: Colors.white),
+                                    ],
+                                  ),
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 28),
+                        const SizedBox(height: 28),
 
-                      Center(
-                        child: RichText(
-                          textAlign: TextAlign.center,
-                          text: const TextSpan(
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey,
-                              height: 1.4,
+                        Center(
+                          child: RichText(
+                            textAlign: TextAlign.center,
+                            text: const TextSpan(
+                              style: TextStyle(fontSize: 12, color: Colors.grey, height: 1.4),
+                              children: [
+                                TextSpan(text: 'Belum punya akun? Daftar di web dengan '),
+                                TextSpan(
+                                  text: 'kode kelas\n',
+                                  style: TextStyle(fontWeight: FontWeight.bold, color: Warna.tinta),
+                                ),
+                                TextSpan(text: 'dari guru pengampu.'),
+                              ],
                             ),
-                            children: [
-                              TextSpan(text: 'Belum punya akun? Daftar di web dengan '),
-                              TextSpan(
-                                text: 'kode kelas\n',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: Warna.tinta,
-                                ),
-                              ),
-                              TextSpan(text: 'dari guru pengampu.'),
-                            ],
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      Center(
-                        child: TextButton.icon(
-                          onPressed: _aturServer,
-                          icon: const Icon(Icons.dns_outlined, size: 16),
-                          label: const Text('Server', style: TextStyle(fontSize: 12)),
-                        ),
-                      ),
+                        const SizedBox(height: 8),
+                        // tombol server tidak ditampilkan; yang muncul hanya penanda kalau sedang memakai server uji
+                        if (_serverLain != null)
+                          Center(
+                            child: ActionChip(
+                              onPressed: _aturServer,
+                              avatar: const Icon(Icons.science_outlined, size: 16, color: Color(0xFF8A6100)),
+                              label: Text('Server uji: $_serverLain', style: const TextStyle(fontSize: 11, color: Color(0xFF8A6100))),
+                              backgroundColor: Warna.aksen.withValues(alpha: 0.2),
+                              side: BorderSide.none,
+                            ),
+                          ),
 
-                      const Center(
-                        child: Text(
-                          '© 2026 MIKRONET · MBKM UNS',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: Colors.grey,
-                          ),
+                        const Center(
+                          child: Text('© 2026 MIKRONET · MBKM UNS', style: TextStyle(fontSize: 11, color: Colors.grey)),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
+                        const SizedBox(height: 12),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -338,20 +309,11 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget _buildInputLabel(String label) {
     return Text(
       label,
-      style: const TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.bold,
-        color: Warna.tinta,
-      ),
+      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Warna.tinta),
     );
   }
 
-  InputDecoration _buildInputDecoration({
-    required String hintText,
-    required IconData prefixIcon,
-    Widget? suffixIcon,
-    String? errorText,
-  }) {
+  InputDecoration _buildInputDecoration({required String hintText, required IconData prefixIcon, Widget? suffixIcon, String? errorText}) {
     return InputDecoration(
       hintText: hintText,
       hintStyle: const TextStyle(color: Colors.grey, fontSize: 13),
